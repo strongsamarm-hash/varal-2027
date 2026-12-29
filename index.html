@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Varal de 2027</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Varal de cordel para acompanhar as metas de 2027. Funciona sem internet.">
+<meta name="theme-color" content="#0b6b8a"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="preload" href="fonts/alfa.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Alfa Slab One";src:url(fonts/alfa.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Zilla Slab";font-weight:400;src:url(fonts/zilla-400.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Zilla Slab";font-weight:600;src:url(fonts/zilla-600.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Zilla Slab";font-weight:700;src:url(fonts/zilla-700.woff2) format("woff2");font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#fffdf6,#12181c);--ink:light-dark(#17130f,#f6efdf);--mut:light-dark(#5b5248,#b9b0a0);--line:light-dark(#17130f33,#f6efdf33);--wall:light-dark(#0b6b8a,#083f53);--red:light-dark(#c4281c,#ff7d6b);--redbg:#c4281c;--soft:light-dark(#f5ecd6,#1e272c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Zilla Slab",Rockwell,Georgia,serif;overflow-x:clip;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+h1,h2,h3{font-family:"Alfa Slab One",Rockwell,Georgia,serif;font-weight:400;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,8vw,48px)}h2{font-size:26px}h3{font-size:19px}p{margin:0}
+.w{max-width:960px;margin:auto;padding:28px 16px}.mut{color:var(--mut)}small{font-size:14px}
+button,input,textarea,select{font:inherit;color:inherit}
+button{min-height:44px;min-width:44px;border:2px solid var(--ink);background:var(--bg);border-radius:4px;font-weight:700;cursor:pointer;padding:6px 14px}
+button.p{background:var(--ink);color:var(--bg)}button:disabled{opacity:.45}
+input,textarea,select{width:100%;font-size:17px;min-height:46px;border:2px solid var(--ink);border-radius:4px;background:var(--bg);padding:8px 10px}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+label{font-weight:600;font-size:15px;display:grid;gap:4px}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="s1" viewBox="0 0 60 60"><path d="M30 2l4 11 8-9 0 12 11-4-6 10 12 2-10 6 10 6-12 2 6 10-11-4 0 12-8-9-4 11-4-11-8 9 0-12-11 4 6-10-12-2 10-6-10-6 12-2-6-10 11 4 0-12 8 9z"/><circle cx="30" cy="30" r="11" fill="var(--p)"/><path d="M24 28h4v3h-4zM32 28h4v3h-4zM25 34q5 4 10 0l-1 3q-4 2-8 0z"/></symbol>
+<symbol id="s2" viewBox="0 0 60 60"><path d="M8 8h44v46H8z"/><path d="M14 15h32v3H14zM14 23h32v3H14zM14 31h20v3H14zM14 39h26v3H14z" fill="var(--p)"/><path d="M34 52l18-22 6 5-18 21-8 3z" stroke="var(--p)" stroke-width="2"/></symbol>
+<symbol id="s3" viewBox="0 0 60 60"><path d="M27 58V30L6 14l4-5 17 13V4h6v18L50 9l4 5-21 16v28z"/><path d="M4 6h14L8 20zM56 6H42l10 14z"/><path d="M29 34h2v20h-2z" fill="var(--p)"/></symbol>
+<symbol id="s4" viewBox="0 0 60 60"><circle cx="19" cy="15" r="10"/><circle cx="42" cy="18" r="9"/><path d="M3 56q0-28 16-28 11 0 14 12 3-9 10-9 14 0 14 25z"/><path d="M12 38l14 0-1 3H11zM10 45h18v3H9zM39 40h11v3H39zM39 47h13v3H39z" fill="var(--p)"/></symbol>
+<symbol id="s5" viewBox="0 0 60 60"><path d="M30 14Q16 4 2 10v40q14-6 28 4 14-10 28-4V10Q44 4 30 14z"/><path d="M29 17h2v32h-2zM8 18q9-3 16 2v3q-8-5-16-2zM8 27q9-3 16 2v3q-8-5-16-2zM8 36q9-3 16 2v3q-8-5-16-2zM52 18q-9-3-16 2v3q8-5 16-2zM52 27q-9-3-16 2v3q8-5 16-2zM52 36q-9-3-16 2v3q8-5 16-2z" fill="var(--p)"/></symbol>
+<symbol id="s6" viewBox="0 0 60 60"><path d="M30 2q14 14 11 24 5-2 5-8 9 13 2 24-5 7-18 7t-18-7Q6 30 19 14q-1 8 4 10Q22 12 30 2z"/><path d="M30 24q8 9 4 18-8 4-9-3-1-7 5-15z" fill="var(--p)"/><path d="M4 48l50 6-1 5L3 53zM56 48L6 54l1 5 50-6z"/></symbol>
+<symbol id="s7" viewBox="0 0 60 60"><path d="M28 4h4v36h-4zM34 6q20 12 22 32H34zM26 12Q12 24 6 38h20zM2 42h56L48 56H12z"/><path d="M38 18l10 14h-3L38 23zM14 47h32v2H14z" fill="var(--p)"/></symbol>
+<symbol id="s8" viewBox="0 0 60 60"><path d="M17 4a14 14 0 0 1 9 25l3 3 27 20v6h-9l-3-6-5 1-2-6-5 0-2-6-8-6A14 14 0 1 1 17 4z"/><circle cx="16" cy="16" r="5" fill="var(--p)"/><path d="M28 34l22 17-1 2-23-17z" fill="var(--p)"/></symbol>
+<symbol id="s9" viewBox="0 0 60 60"><path d="M30 4L2 28h7v28h42V28h7z"/><path d="M25 36h10v20H25zM14 32h8v8h-8zM38 32h8v8h-8zM30 11l14 12h-4L30 15 20 23h-4z" fill="var(--p)"/><path d="M17 32h2v8h-2zM41 32h2v8h-2z"/></symbol>
+<symbol id="s10" viewBox="0 0 60 60"><path d="M25 56V26h10v30zM25 44H13q-5 0-5-6V20h8v15h9zM35 38h10V14h8v24q0 8-8 8H35zM25 26V8q5-7 10 0v18zM4 54h52v4H4z"/><path d="M29 8h2v44h-2zM11 22h2v14h-2zM48 16h2v20h-2z" fill="var(--p)"/></symbol>
+<symbol id="s11" viewBox="0 0 60 60"><path d="M4 34L24 26 34 4l6 20 16-8-10 16 10 4-14 4-8 16-6-14-22 6 10-10z"/><path d="M33 12l3 14-9 4zM40 28l9-5-7 9zM30 34l8 4-4 10z" fill="var(--p)"/></symbol>
+<symbol id="s12" viewBox="0 0 60 60"><path d="M30 2l7 19 21 0-17 13 7 22-18-13-18 13 7-22L2 21l21 0z"/><path d="M30 14l3 12h-6zM45 25l-9 7-2-6zM15 25l9 7 2-6zM39 46l-9-7 6-4zM21 46l9-7-6-4z" fill="var(--p)"/></symbol>
+</defs></svg>
+
+<main id="mes">
+<style>
+.hero{padding-top:env(safe-area-inset-top,0px);background:var(--wall);color:#fff;overflow:hidden}
+.hero .t{max-width:960px;margin:auto;padding:20px 16px 8px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center}.hero .t p{margin-top:8px}
+.dono{position:relative;width:122px;padding:16px 9px 8px;border:0;border-radius:1px;background:#f4ead0;color:#17130f;box-shadow:5px 6px 0 #0004;transform:rotate(2deg);transform-origin:50% 0;display:grid;gap:6px;font-size:14px;line-height:1.15}
+.dono::before{content:"";position:absolute;z-index:1;top:-8px;left:50%;margin-left:-5px;width:10px;height:22px;background:#d9a55c;border:2px solid #17130f;border-radius:2px}
+.mold{position:relative;display:block;width:100%;aspect-ratio:5/6;overflow:hidden;border:3px solid #17130f;background:#e3d3ab}.mold img{position:absolute;max-width:none;user-select:none;-webkit-user-drag:none}.mold svg{position:absolute;inset:12% 10% 0;width:80%;height:88%;fill:#17130f}
+dialog{border:3px solid var(--ink);border-radius:4px;background:var(--bg);color:var(--ink);width:min(400px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;padding:18px}dialog::backdrop{background:#000a}
+#fg{display:grid;gap:14px}#fm{width:min(230px,52vh);margin:auto;touch-action:none;cursor:grab}input[type=range]{padding:0;border:0;accent-color:var(--redbg);min-height:44px}
+.varal{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x proximity;padding:18px 16px 26px;position:relative;scrollbar-width:none;border:0}
+.varal::-webkit-scrollbar{display:none}
+.fo{flex:none;width:138px;height:194px;scroll-snap-align:center;position:relative;background:var(--p);color:#17130f;border:0;border-radius:1px;padding:16px 8px 8px;display:grid;grid-template-rows:auto 1fr auto;justify-items:center;gap:6px;box-shadow:5px 6px 0 #0004;transform:rotate(var(--r));transform-origin:50% 0;transition:transform .2s}
+.fo::before{content:"";position:absolute;top:-1px;left:-20px;right:-20px;height:3px;background:#f0dfb8}
+.fo::after{content:"";position:absolute;top:-10px;left:50%;margin-left:-5px;width:10px;height:24px;background:#d9a55c;border:2px solid #17130f;border-radius:2px}
+.fo[aria-pressed=true]{transform:scale(1.08);outline:4px solid #fff}
+.fo b{font:400 17px "Alfa Slab One",Rockwell,serif;margin-top:6px}
+.fig{position:relative;width:96px;height:96px}.fig svg{position:absolute;inset:0;width:100%;height:100%;fill:currentColor}
+.fig svg:first-child{opacity:.2}.fig svg:last-child{clip-path:inset(calc(100% - var(--v)) 0 0 0);transition:clip-path .25s}
+.fo span{font-size:14px;font-weight:700}
+</style>
+<section class="hero"><div class="t"><div><h1>Varal de 2027</h1><p id="faixa">Carregando o seu varal…</p></div><button class="dono" id="pf" aria-label="Foto do dono deste varal: colocar ou ajustar"><span class="mold" id="pm"><svg viewBox="0 0 60 66"><circle cx="30" cy="20" r="14"/><path d="M4 66q0-28 26-28t26 28z"/></svg><img id="pi" alt="" hidden></span><span id="pt">Colocar minha foto</span></button></div><div class="varal" id="varal" aria-label="Folhetos dos meses"></div></section>
+<style>
+.miss{background:#f6c62f;color:#17130f;transition:background-color .2s}.miss .w{display:grid;gap:12px}
+.miss button{background:#17130f;color:#fff;border-color:#17130f;justify-self:start}.miss textarea{background:#fff;color:#17130f;border-color:#17130f}.miss button.cl,.miss button[aria-pressed=true]{background:#fff;color:#17130f}
+.uma{border:2px solid var(--ink);padding:14px 16px;border-radius:4px;margin-bottom:10px;background:var(--soft)}
+.ri{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 14px;padding:18px 0;border-bottom:2px solid var(--line);align-items:center}
+.ri .c{display:flex;gap:8px}.ri .c .p{min-width:56px;font-size:22px;line-height:1}
+.dots{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.dots i{width:20px;height:20px;border:2px solid var(--ink);border-radius:3px;transform:rotate(-3deg)}.dots i.on{background:var(--red);border-color:var(--red)}.dots span{margin-left:6px;font-weight:600;font-size:15px}
+</style>
+<section class="w" id="bv" hidden><div class="uma" style="margin:0;display:grid;gap:12px"><h2>Pendure o seu plano</h2><p>Traga o arquivo com as suas metas, ou comece do zero e escreva cada uma aqui mesmo.</p><div class="bt"><button class="p" data-imp>Importar arquivo</button><button id="bz">Começar do zero</button></div></div></section>
+<section class="miss"><div class="w"><h2 id="mt"></h2><p id="mx" style="font-size:20px;line-height:1.35;font-weight:600"></p><p id="mp"></p><div class="bt"><button id="mb"></button><button id="me1" class="cl">Editar missão</button></div><form id="mf" hidden style="display:grid;gap:12px"><label for="mn">Missão do mês<textarea id="mn" rows="2" maxlength="160" required></textarea></label><label for="mw">Por que ela importa<textarea id="mw" rows="2" maxlength="240"></textarea></label><div class="bt"><button>Salvar missão</button><button type="button" id="mc" class="cl">Cancelar</button></div></form></div></section>
+<section class="w"><p class="uma" id="uma"></p><h2 style="margin-top:22px">Rituais do mês</h2><div id="rit"></div>
+<button id="ro" aria-expanded="false" aria-controls="rf" style="margin-top:18px;width:100%;min-height:52px;border-style:dashed">+ Adicionar ritual</button>
+<form class="form" id="rf" hidden><label class="f" for="rn">Nome do ritual<input id="rn" required maxlength="50" placeholder="Ex.: ler antes de dormir"></label><label for="ra">Área<select id="ra"><option>Saúde</option><option>Trabalho</option><option>Família</option><option>Casamento</option><option>Amigos</option><option>Financeiro</option><option>Desejo</option><option>Pessoal</option></select></label><label for="rq">Vezes por mês<input id="rq" required inputmode="numeric" placeholder="4"></label><p class="f mut" id="ri" style="font-size:15px"></p><p class="f" id="re" role="alert" style="color:var(--red);font-weight:700" hidden></p><button type="button" id="rc">Cancelar</button><button class="p">Salvar ritual</button></form></section>
+<section class="w" style="padding-top:0"><label for="verso"><h2 id="vt"></h2><span class="mut" style="font-weight:400">Uma linha, no máximo quatro. Em dezembro, os doze viram o seu poema.</span></label><textarea id="verso" rows="4" maxlength="600" style="margin-top:10px"></textarea></section>
+</main>
+
+<main id="extra" hidden>
+<style>
+.bd{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:22px 8px;max-width:760px;margin-top:22px}
+.bd button{position:relative;border:0;border-radius:0;padding:12px 0 22px;min-width:0;height:84px;background:var(--p);color:#17130f;clip-path:polygon(0 0,100% 0,100% 100%,50% 80%,0 100%);display:grid;align-content:start;justify-items:center;gap:2px;line-height:1.1}
+.bd button b{font:400 15px "Alfa Slab One",Rockwell,serif}.bd button span{font-size:14px}
+.bd div{border-top:3px solid #f0dfb8;margin-inline:-4px;padding-inline:4px;position:relative}.bd div.on{border-color:#fff}.bd div.on::after{content:"";position:absolute;left:4px;right:4px;bottom:-9px;height:5px;background:#fff}
+.xb{color:#17130f;transition:background-color .2s}.xb .w{padding-block:20px}
+.ex{display:grid;gap:10px;padding:16px 0;border-bottom:2px solid var(--line)}.ex h3{overflow-wrap:anywhere}.ex.ok h3{text-decoration:line-through;text-decoration-thickness:2px;opacity:.7}
+select{appearance:auto}
+</style>
+<section class="hero"><div class="w"><h1>Varal extra</h1><p id="xt" style="margin-top:8px"></p><div class="bd" id="xf"></div></div></section>
+<section class="xb" id="xb"><div class="w"><h2 id="xh"></h2><p id="xs" style="margin-top:4px"></p></div></section>
+<section class="w"><form class="form" id="xe" style="margin-top:0"><h3 class="f" id="xl">Nova meta</h3><label class="f" for="xn">Meta<input id="xn" required maxlength="100" placeholder="Ex.: organizar o escritório"></label><label for="xm">Mês<select id="xm"></select></label><label for="xq">Passos até concluir<input id="xq" inputmode="numeric" placeholder="1"></label><p class="f" id="xr" role="alert" style="color:var(--red);font-weight:700" hidden></p><button type="button" id="xc" hidden>Cancelar</button><button class="p f" id="xa">Adicionar meta</button></form><div id="xi"></div></section>
+</main>
+
+<main id="dinheiro" hidden>
+<style>
+.casa{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center}
+.casa .fig{width:clamp(120px,34vw,220px);height:clamp(120px,34vw,220px);--p:#0b6b8a;color:#fff}
+@media(prefers-color-scheme:dark){.casa .fig{--p:#083f53}}:root[data-theme=light] .casa .fig{--p:#0b6b8a}:root[data-theme=dark] .casa .fig{--p:#083f53}
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0;align-items:end}.form .f{grid-column:1/-1}
+.it{padding:16px 0;border-bottom:2px solid var(--line);display:grid;gap:8px}.it .l{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}
+.bar{height:16px;border:2px solid var(--ink);border-radius:3px}.bar i{display:block;height:100%;background:var(--red)}
+.bt{display:flex;flex-wrap:wrap;gap:8px}
+</style>
+<section class="hero"><div class="w casa"><div class="fig" id="cf"><svg><use href="#s9"/></svg><svg><use href="#s9"/></svg></div><div><h1 style="font-size:clamp(26px,6.5vw,44px)" id="ct"></h1><p id="cx" style="margin-top:8px"></p></div></div></section>
+<section class="w"><h2>Parcelas</h2><p class="mut">Os juros maiores aparecem primeiro, porque custam mais a cada mês.</p><div id="dl"></div>
+<form class="form" id="df"><label class="f" for="dn">Nome da parcela<input id="dn" required maxlength="60" placeholder="Ex.: cartão, empréstimo"></label><label for="dv">Valor por mês<input id="dv" required inputmode="decimal" placeholder="0,00"></label><label for="dj">Juros ao mês, em %<input id="dj" inputmode="decimal" placeholder="Opcional"></label><label for="dt">Total de parcelas<input id="dt" required inputmode="numeric"></label><label for="dp">Já pagas<input id="dp" inputmode="numeric" placeholder="0"></label><p class="f" id="de" role="alert" style="color:var(--red);font-weight:700" hidden></p><button class="p f">Adicionar parcela</button></form></section>
+<section style="background:var(--soft)"><div class="w"><h2>Espera de 48 horas</h2><p class="mut">Deu vontade de comprar? Pendure aqui antes. Depois de dois dias, você decide com a cabeça fria.</p>
+<form class="form" id="wf"><label for="wn">O que é<input id="wn" required maxlength="60"></label><label for="wv">Quanto custa<input id="wv" required inputmode="decimal" placeholder="0,00"></label><p class="f" id="we" role="alert" style="color:var(--red);font-weight:700" hidden></p><button class="p f">Pendurar por 48 horas</button></form><p id="ws" style="font-weight:700"></p><div id="wl"></div></div></section>
+</main>
+
+<main id="poema" hidden>
+<style>
+.pg{background:#f3a9b5;color:#17130f}.pg ol{list-style:none;margin:22px 0;padding:0;display:grid;gap:18px}
+.pg li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;align-items:start;font-size:19px;white-space:pre-wrap;overflow-wrap:anywhere}.pg li svg{width:52px;height:52px;fill:#17130f;--p:#f3a9b5}.pg li.v{opacity:.55}.pg button{background:#17130f;color:#fff;border-color:#17130f}
+</style>
+<section class="pg"><div class="w"><h1>O poema do ano</h1><p id="pn" style="margin-top:8px"></p><ol id="pl"></ol><button id="pc">Copiar o poema</button></div></section>
+</main>
+
+<main id="ano" hidden>
+<style>
+.ar{padding:16px 0;border-bottom:2px solid var(--line)}.ar .l{display:flex;justify-content:space-between;gap:12px}
+.g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;margin-top:8px}.g i{height:34px;border:1.5px solid var(--ink);border-radius:2px;display:flex;align-items:end}.g i b{display:block;width:100%;background:var(--red)}
+.g.m{font-size:13px;text-align:center;color:var(--mut)}
+.aj{display:grid;grid-template-columns:minmax(0,1fr) 84px;gap:10px;margin:12px 0}
+summary{min-height:44px;font-weight:700;cursor:pointer;padding:10px 0}
+</style>
+<section class="w"><h1>O ano por área</h1><p class="mut" style="margin-top:8px">Cada quadro é um mês. Quanto mais cheio, mais perto da meta.</p><div class="g m" style="margin-top:18px" aria-hidden="true"><span>J</span><span>F</span><span>M</span><span>A</span><span>M</span><span>J</span><span>J</span><span>A</span><span>S</span><span>O</span><span>N</span><span>D</span></div><div id="al"></div>
+<details><summary>Ajustar metas mensais</summary><p class="mut">Mude o nome ou a quantidade por mês. Zero esconde o ritual.</p><div id="aj"></div></details>
+<section id="bk" style="margin-top:28px"><h2>Backup</h2><p class="mut" id="bt1" style="margin-top:4px"></p><div class="bt" style="margin-top:12px"><button class="p" id="bx">Salvar backup</button><button data-imp>Importar arquivo</button><button id="ins" hidden>Instalar o app</button></div></section>
+<details><summary>Limpar os dados de teste</summary><p>Apaga marcações, parcelas, desejos, versos e as metas do Varal extra. Seu plano, seus rituais e sua foto ficam. Não dá para desfazer.</p><button id="z1" style="margin-top:10px">Apagar tudo</button><button id="z2" class="p" style="margin:10px 0 0 8px" hidden>Confirmar: apagar tudo</button></details></section>
+<section style="background:var(--soft)" id="fo" hidden><div class="w"><h2>O que ficou de fora</h2><div id="fol"></div></div></section>
+</main>
+
+<style>
+nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:2px solid var(--ink);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding-bottom:env(safe-area-inset-bottom,0px);z-index:5;text-align:center;line-height:1.1}@media(max-width:480px){nav{font-size:15px}}
+nav a{min-height:58px;display:grid;place-content:center;font-weight:700;color:inherit;text-decoration:none}nav a[aria-current]{background:var(--redbg);color:#fff}
+#to{position:fixed;left:16px;right:16px;bottom:calc(74px + env(safe-area-inset-bottom,0px));max-width:480px;margin:auto;background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:4px;display:flex;justify-content:space-between;align-items:center;gap:12px;z-index:6}#to button{background:var(--bg);color:var(--ink)}
+#nv{position:fixed;left:16px;right:16px;top:calc(12px + env(safe-area-inset-top,0px));max-width:480px;margin:auto;background:#f6c62f;color:#17130f;border:2px solid #17130f;border-radius:4px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;gap:12px;z-index:7}#nv button{background:#17130f;color:#fff;border-color:#17130f}
+#st{text-align:center;font-size:14px;color:var(--mut);padding:0 16px 16px}
+</style>
+<input type="file" id="fb" accept=".json,application/json" hidden>
+<dialog id="id" aria-labelledby="ih"><div style="display:grid;gap:14px"><h2 id="ih">Importar este arquivo?</h2><p id="ix"></p><button class="p" id="io">Substituir e importar</button><button id="ic">Cancelar</button></div></dialog>
+<div id="nv" role="status" hidden><span>Nova versão disponível.</span><button id="nb">Atualizar</button></div>
+<input type="file" id="ff" accept="image/*" hidden>
+<dialog id="fd" aria-labelledby="fh"><div id="fg"><h2 id="fh">O dono deste varal</h2><p class="mut" style="font-size:15px">Arraste a foto para posicionar. Use a barra ou dois dedos para aproximar.</p><span class="mold" id="fm" tabindex="0" role="group" aria-label="Posição da foto. Use as setas para mover."><img id="fi" alt=""></span><label for="fz">Zoom<input type="range" id="fz" min="1" max="4" step="0.01"></label><button class="p" id="fs">Salvar foto</button><div class="bt" style="justify-content:space-between"><button id="ft">Trocar</button><button id="fx">Remover</button><button id="fc">Cancelar</button></div></div></dialog>
+<p id="st" role="status"></p>
+<nav><a href="#mes">Mês</a><a href="#extra">Varal extra</a><a href="#dinheiro">Dinheiro</a><a href="#poema">Poema</a><a href="#ano">Ano</a></nav>
+<div id="to" role="status" hidden><span></span><button>Desfazer</button></div>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const M=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+const PAP=['#f6c62f','#f3a9b5','#a9d3a0','#f29a5c','#f4ead0','#ef8f86'];
+let S={},now=new Date(),lock=true;
+const ler=k=>{try{return localStorage.getItem(k)}catch{return null}};
+const atual=()=>{now=new Date();const y=now.getFullYear();return y<2027?0:y>2027?11:now.getMonth()};
+let m=atual(),view='mes',me=m,ed=null;
+const LS='varal27',keep=()=>{try{localStorage.setItem(LS,JSON.stringify({S}));st('Guardado neste aparelho.')}catch{st('Atenção: não consegui guardar neste aparelho. Salve um backup na aba Ano.');toast('Não consegui guardar. Salve um backup.')}};
+const mo=i=>S['m'+(i+1)]||{},rit=()=>(S.plano?.rit||[]).map(r=>{const c=S.cfg?.[r.id]||{};return{id:r.id,a:r.a,n:c.n||r.n,q:c.q??r.q,w:r.w,i:0}}).concat(Object.entries(S.cfg||{}).filter(([k])=>k.startsWith('x-')).map(([id,c])=>({id,a:c.a||'Pessoal',n:c.n||'Ritual',q:c.q??1,w:'',i:c.i||0,x:1})));
+const itens=k=>Object.entries(S).filter(([i,d])=>i.startsWith(k)&&!d.del);
+const pct=i=>{const a=rit().filter(r=>r.q>0&&r.i<=i),d=mo(i),s=a.reduce((t,r)=>t+Math.min(1,(d.r?.[r.id]||0)/r.q),0);return Math.round((s+(d.ok?1:0))/(a.length+1)*100)};
+const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const num=s=>{s=String(s).replace(/[^\d.,]/g,'');if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');else if(/^\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,'');return s===''?NaN:Number(s)};
+function save(id,o){S[id]={...o,t:Math.max(Date.now(),(S[id]?.t||0)+1)};keep();draw()}
+const st=t=>$('st').textContent=t;
+const tam=o=>{const a=(o.ar||1)/(5/6);return(a>1?[a,1]:[1,1/a]).map(v=>v*(o.z||1))};
+function por(el,o){const [W,H]=tam(o);if(el.getAttribute('src')!==o.src)el.src=o.src;Object.assign(el.style,{width:W*100+'%',height:H*100+'%',left:-(W-1)*o.x*100+'%',top:-(H-1)*o.y*100+'%'})}
+let tt;function toast(t,undo){const e=$('to');e.firstElementChild.textContent=t;e.hidden=false;const b=e.lastElementChild;b.hidden=!undo;b.onclick=()=>{undo();e.hidden=true};clearTimeout(tt);tt=setTimeout(()=>e.hidden=true,6000)}
+const fig=(n,v)=>`<span class="fig" style="--v:${v}%"><svg><use href="#s${n}"/></svg><svg><use href="#s${n}"/></svg></span>`;
+$('varal').innerHTML=M.map((x,i)=>`<button class="fo" data-m="${i}" style="--p:${PAP[i%6]};--r:${[-1.5,1,-.6,1.6][i%4]}deg"><b>${x}</b>${fig(i+1,0)}<span></span></button>`).join('');
+function draw(){
+ const c=atual(),ano=now.getFullYear();
+ const dias=Math.ceil((new Date(2027,0,1)-now)/864e5);
+ $('faixa').textContent=ano<2027?`Ensaio geral: 2027 começa em ${dias} ${dias===1?'dia':'dias'}. Teste à vontade.`:`${M[c]} está com ${pct(c)}% da tinta.`;
+ document.querySelectorAll('.fo').forEach((b,i)=>{const p=pct(i);b.setAttribute('aria-pressed',i===m);b.querySelector('.fig').style.setProperty('--v',p+'%');b.lastElementChild.textContent=p+'% de tinta'});
+ const d=mo(m),rs=rit().filter(r=>r.q>0&&r.i<=m);
+ document.querySelector('.miss').style.backgroundColor=PAP[m%6];
+ $('mt').textContent='Missão de '+M[m].toLowerCase();const mm=S.plano?.mi?.[m]||['',''];$('mx').textContent=mm[0]||'Ainda sem missão. Escolha uma só, a que mais muda o seu mês.';$('mp').textContent=mm[1];$('mb').hidden=!mm[0];$('me1').textContent=mm[0]?'Editar missão':'Escrever missão';$('bv').hidden=!!S.plano;
+ const fr=S.plano?.fora||[];$('fo').hidden=!fr.length;$('fol').innerHTML=fr.map(x=>`<p style="margin-top:10px"><b>${esc(x[0])}</b> ${esc(x[1])}</p>`).join('');
+ const ub=+(ler('varal27-backup')||0),dd=Math.floor((Date.now()-ub)/864e5);$('bt1').textContent='Os dados ficam só neste aparelho. '+(!ub?'Você ainda não salvou um backup.':dd<1?'Último backup: hoje.':`Último backup há ${dd} ${dd===1?'dia':'dias'}.`)+(ub&&dd>30?' Está na hora de salvar outro.':'');
+ $('mb').textContent=d.ok?'✓ Missão cumprida':'Marcar como cumprida';$('mb').setAttribute('aria-pressed',!!d.ok);$('mb').disabled=lock;
+ const n=r=>d.r?.[r.id]||0,falta=rs.filter(r=>n(r)<r.q).sort((a,b)=>n(a)/a.q-n(b)/b.q);
+ $('uma').innerHTML=!rs.length?'Nenhum ritual ainda. Adicione o primeiro abaixo.':falta.length?`<b>Se hoje der para fazer só uma coisa:</b> ${esc(falta[0].n)}.`:'<b>Rituais completos.</b> Falta só o verso, se ainda não escreveu.';
+ $('rit').innerHTML=rs.map(r=>`<div class="ri"><div><small class="mut">${esc(r.a)}</small><h3>${esc(r.n)}</h3><small class="mut">${esc(r.w)}</small></div><div class="c"><button data-r="${r.id}" data-k="-1" aria-label="Tirar um de ${esc(r.n)}" ${lock||!n(r)?'disabled':''}>−</button><button class="p" data-r="${r.id}" data-k="1" aria-label="Somar um em ${esc(r.n)}" ${lock?'disabled':''}>+</button></div><div class="dots">${Array.from({length:Math.max(0,r.q)},(_,i)=>`<i class="${i<n(r)?'on':''}"></i>`).join('')}<span>${n(r)} de ${r.q}</span>${r.x?`<button data-e="${r.id}" aria-label="Excluir ${esc(r.n)}" style="margin-left:auto" ${lock?'disabled':''}>Excluir</button>`:''}</div></div>`).join('');
+ $('ri').textContent=m?`Vale de ${M[m].toLowerCase()} a dezembro. Os meses anteriores não mudam.`:'Vale para o ano todo.';
+ $('vt').textContent='Verso de '+M[m].toLowerCase();$('verso').disabled=lock;if(document.activeElement!==$('verso'))$('verso').value=d.v||'';
+ const fo=S.foto,tem=fo&&!fo.del&&/^data:image\/jpeg;base64,/.test(fo.src||'');$('pi').hidden=!tem;$('pm').firstElementChild.style.display=tem?'none':'';$('pt').textContent=tem?'O dono deste varal':'Colocar minha foto';$('pf').disabled=lock;if(tem)por($('pi'),fo);
+ // extra
+ const xs=itens('e-'),feita=x=>x.p>=x.q,tf=xs.filter(([,x])=>feita(x)).length;
+ $('xt').textContent=xs.length?`${tf} de ${xs.length} ${xs.length===1?'meta concluída':'metas concluídas'} no ano.`:'As pequenas metas do ano. Toque num mês e pendure a primeira.';
+ $('xf').innerHTML=M.map((n,i)=>{const a=xs.filter(([,x])=>x.m===i),k=a.filter(([,x])=>feita(x)).length;return`<div class="${i===me?'on':''}"><button data-f="${i}" style="--p:${PAP[i%6]};width:100%" aria-pressed="${i===me}" aria-label="${n}: ${k} de ${a.length} concluídas"><b>${n.slice(0,3)}</b><span>${a.length?k+'/'+a.length:'–'}</span></button></div>`}).join('');
+ const xa=xs.filter(([,x])=>x.m===me).sort((a,b)=>feita(a[1])-feita(b[1])||(a[0]<b[0]?-1:1)),xk=xa.filter(([,x])=>feita(x)).length;
+ $('xb').style.backgroundColor=PAP[me%6];$('xh').textContent=M[me];$('xs').textContent=xa.length?`${xk} de ${xa.length} ${xa.length===1?'concluída':'concluídas'}.`:'Nenhuma meta pendurada neste mês.';
+ $('xi').innerHTML=xa.map(([i,x])=>`<div class="ex ${feita(x)?'ok':''}"><h3>${esc(x.n)}</h3>${x.q>1?`<div class="bar"><i style="width:${x.p/x.q*100}%"></i></div><span>${feita(x)?'Concluída: ':''}${x.p} de ${x.q} passos</span>`:feita(x)?'<span>Concluída</span>':''}<div class="bt">${x.q>1?`<button data-g="${i}" data-k="-1" aria-label="Voltar um passo" ${lock||!x.p?'disabled':''}>−</button><button class="p" data-g="${i}" data-k="1" ${lock||feita(x)?'disabled':''}>+ Passo</button>`:feita(x)?`<button data-g="${i}" data-k="-1" ${lock?'disabled':''}>Reabrir</button>`:`<button class="p" data-g="${i}" data-k="1" ${lock?'disabled':''}>Concluir</button>`}<button data-ge="${i}" ${lock?'disabled':''}>Editar</button><button data-x="${i}" ${lock?'disabled':''}>Excluir</button></div></div>`).join('');
+ // dinheiro
+ const ds=itens('d-').sort((a,b)=>(a[1].p>=a[1].q)-(b[1].p>=b[1].q)||(b[1].j||0)-(a[1].j||0));
+ const tot=ds.reduce((s,[,x])=>s+x.q*x.v,0),pg=ds.reduce((s,[,x])=>s+x.p*x.v,0),liv=ds.filter(([,x])=>x.p>=x.q).reduce((s,[,x])=>s+x.v,0),cp=tot?Math.floor(pg/tot*100):0;
+ $('cf').style.setProperty('--v',cp+'%');
+ $('ct').textContent=!tot?'Parcelas em dia':cp===100?'Parcelas quitadas':`Faltam ${brl(tot-pg)}`;
+ $('cx').textContent=!tot?'Cadastre a primeira parcela. A casa ganha tinta a cada pagamento.':liv?`${brl(liv)} por mês já ficaram livres e podem ir para a casa.`:`${cp}% das parcelas pagas. A casa ganha tinta a cada pagamento.`;
+ $('dl').innerHTML=ds.map(([i,x])=>`<div class="it"><div class="l"><h3>${esc(x.n)}</h3><span>${brl(x.v)} por mês${x.j?`, juros de ${x.j.toLocaleString('pt-BR')}%`:''}</span></div><div class="bar"><i style="width:${x.p/x.q*100}%"></i></div><span>${x.p>=x.q?'Quitada':`${x.p} de ${x.q} pagas, faltam ${brl((x.q-x.p)*x.v)}`}</span><div class="bt"><button class="p" data-d="${i}" data-k="1" ${x.p>=x.q?'disabled':''}>Paguei uma</button><button data-d="${i}" data-k="-1" ${x.p?'':'disabled'}>Voltar uma</button><button data-x="${i}">Excluir</button></div></div>`).join('');
+ const ws=itens('w-').sort((a,b)=>b[1].c-a[1].c),eco=ws.filter(([,x])=>x.s==='n').reduce((s,[,x])=>s+x.v,0);
+ $('ws').textContent=eco?`Você já deixou de gastar ${brl(eco)}.`:'';
+ $('wl').innerHTML=ws.map(([i,x])=>{const f=x.c+1728e5-Date.now(),h=Math.ceil(f/36e5);return`<div class="it"><div class="l"><h3>${esc(x.n)}</h3><span>${brl(x.v)}</span></div><span>${x.s==='n'?'Deixou passar':x.s==='s'?'Comprou com calma':f>0?`Libera em ${h>=24?Math.floor(h/24)+(h>=48?' dias':' dia')+(h%24?` e ${h%24} h`:''):h+' h'}`:'Já pode decidir'}</span><div class="bt">${x.s?`<button data-w="${i}" data-s="">Reabrir</button>`:`<button class="p" data-w="${i}" data-s="n">Deixei passar</button><button data-w="${i}" data-s="s" ${f>0?'disabled':''}>Comprei</button>`}<button data-x="${i}">Excluir</button></div></div>`}).join('');
+ // poema
+ const vs=M.map((_,i)=>(mo(i).v||'').trim()),q=vs.filter(Boolean).length;
+ $('pn').textContent=q?`${q} de 12 versos escritos.`:'Ainda em branco. O primeiro verso nasce na aba Mês.';
+ $('pl').innerHTML=vs.map((v,i)=>`<li class="${v?'':'v'}"><svg aria-hidden="true"><use href="#s${i+1}"/></svg><span>${v?esc(v):M[i]}</span></li>`).join('');$('pc').disabled=!q;
+ // ano
+ $('al').innerHTML=rit().filter(r=>r.q>0).map(r=>{const a=M.map((_,i)=>mo(i).r?.[r.id]||0),t=a.reduce((x,y)=>x+y,0);return`<div class="ar"><div class="l"><h3>${esc(r.n)}</h3><b style="white-space:nowrap">${t} de ${r.q*(12-r.i)}</b></div><div class="g">${a.map((v,i)=>i<r.i?`<i style="opacity:.25" title="${M[i]}: ainda não existia"></i>`:`<i title="${M[i]}: ${v} de ${r.q}"><b style="height:${Math.min(100,v/r.q*100)}%"></b></i>`).join('')}</div></div>`}).join('');
+ if(!$('aj').contains(document.activeElement))$('aj').innerHTML=rit().map(r=>`<div class="aj"><input id="n-${r.id}" data-c="${r.id}" maxlength="50" value="${esc(r.n)}" aria-label="Nome do ritual"><input id="q-${r.id}" data-q="${r.id}" inputmode="numeric" value="${r.q}" aria-label="Meta mensal de ${esc(r.n)}"></div>`).join('');
+ document.querySelectorAll('form button,#z1,#ro').forEach(b=>b.disabled=lock);
+}
+let ph=null;
+const abrirF=o=>{ph={...o};$('fz').value=ph.z;por($('fi'),ph);$('fx').hidden=!S.foto||!!S.foto.del;if(!$('fd').open)$('fd').showModal()};
+$('pf').onclick=()=>{if(lock)return;S.foto&&!S.foto.del?abrirF(S.foto):$('ff').click()};
+$('ft').onclick=()=>$('ff').click();$('fc').onclick=()=>$('fd').close();$('fd').addEventListener('close',()=>ph=null);
+$('fs').onclick=()=>{const {src,ar,x,y,z}=ph;$('fd').close();save('foto',{src,ar,x,y,z});toast('Foto pendurada no varal.')};
+$('fx').onclick=()=>{const o=S.foto;$('fd').close();save('foto',{del:1});toast('Foto removida.',()=>save('foto',{...o}))};
+$('ff').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const u=URL.createObjectURL(f),im=new Image;
+ im.onload=()=>{let L=720,q=.84,src;const c=document.createElement('canvas'),w=im.naturalWidth,h=im.naturalHeight;do{const k=Math.min(1,L/Math.max(w,h));c.width=Math.max(1,Math.round(w*k));c.height=Math.max(1,Math.round(h*k));const g=c.getContext('2d');g.fillStyle='#f4ead0';g.fillRect(0,0,c.width,c.height);g.drawImage(im,0,0,c.width,c.height);src=c.toDataURL('image/jpeg',q);L*=.85;q-=.04}while(src.length>150000&&L>250);URL.revokeObjectURL(u);abrirF({src,ar:c.width/c.height,x:.5,y:.35,z:1})};
+ im.onerror=()=>{URL.revokeObjectURL(u);if($('fd').open)$('fd').close();toast('Não consegui abrir essa imagem. Tente uma foto JPG ou PNG.')};im.src=u});
+const lim=v=>Math.min(1,Math.max(0,v)),mover=(dx,dy)=>{const b=$('fm').getBoundingClientRect(),[W,H]=tam(ph);if(W>1.001)ph.x=lim(ph.x-dx/(b.width*(W-1)));if(H>1.001)ph.y=lim(ph.y-dy/(b.height*(H-1)));por($('fi'),ph)};
+const zoom=z=>{ph.z=Math.min(4,Math.max(1,z));$('fz').value=ph.z;por($('fi'),ph)};
+$('fz').addEventListener('input',e=>zoom(+e.target.value));
+const dedo=new Map,dist=()=>{const [a,b]=[...dedo.values()];return Math.hypot(a.x-b.x,a.y-b.y)};
+$('fm').addEventListener('pointerdown',e=>{e.preventDefault();$('fm').setPointerCapture(e.pointerId);dedo.set(e.pointerId,{x:e.clientX,y:e.clientY})});
+$('fm').addEventListener('pointermove',e=>{const a=dedo.get(e.pointerId);if(!a||!ph)return;const dx=e.clientX-a.x,dy=e.clientY-a.y,o=dedo.size===2?dist():0;dedo.set(e.pointerId,{x:e.clientX,y:e.clientY});if(o)zoom(ph.z*dist()/o);else if(dedo.size===1)mover(dx,dy)});
+for(const t of['pointerup','pointercancel','lostpointercapture'])$('fm').addEventListener(t,e=>dedo.delete(e.pointerId));
+$('fm').addEventListener('keydown',e=>{const k={ArrowLeft:[-8,0],ArrowRight:[8,0],ArrowUp:[0,-8],ArrowDown:[0,8]}[e.key];if(k){e.preventDefault();mover(...k)}});
+const centro=()=>{const v=$('varal'),b=v.children[m];v.scrollLeft=b.offsetLeft-(v.clientWidth-b.offsetWidth)/2};
+function rota(){const h=location.hash.slice(1);view=['mes','extra','dinheiro','poema','ano'].includes(h)?h:'mes';document.querySelectorAll('main').forEach(e=>e.hidden=e.id!==view);document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+view?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));scrollTo(0,0);if(view==='mes')centro()}
+addEventListener('hashchange',rota);
+let vt;const gv=()=>{if(!vt)return;clearTimeout(vt);vt=0;save('m'+(m+1),{...mo(m),v:$('verso').value})};
+$('verso').addEventListener('input',()=>{clearTimeout(vt);vt=setTimeout(gv,600)});$('verso').addEventListener('blur',gv);addEventListener('pagehide',gv);
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const D=b.dataset;
+ if(D.m){gv();edM(false);m=+D.m;$('verso').blur();draw();centro();return}
+ if(lock)return;
+ if(b.id==='mb')save('m'+(m+1),{...mo(m),ok:!mo(m).ok});
+ if(D.r){const d=mo(m);save('m'+(m+1),{...d,r:{...d.r,[D.r]:Math.max(0,(d.r?.[D.r]||0)+ +D.k)}});document.querySelector(`[data-r="${D.r}"][data-k="${D.k}"]`)?.focus({preventScroll:true})}
+ if(D.d){const x=S[D.d];save(D.d,{...x,p:Math.min(x.q,Math.max(0,x.p+ +D.k))})}
+ if(D.w)save(D.w,{...S[D.w],s:D.s});
+ if(D.x){const o=S[D.x];save(D.x,{...o,del:1});toast('Excluído.',()=>save(D.x,{...o}))}
+ if(b.id==='ro'||b.id==='rc'){abreR($('rf').hidden);if(b.id==='rc')$('ro').focus()}
+ if(D.e){const {[D.e]:o,...c}=S.cfg;save('cfg',c);toast('Ritual excluído.',()=>save('cfg',{...S.cfg,[D.e]:o}))}
+ if(D.f){me=+D.f;if(!ed)$('xm').value=me;draw();document.querySelector(`[data-f="${me}"]`).focus({preventScroll:true})}
+ if(D.g){const x=S[D.g];save(D.g,{...x,p:Math.min(x.q,Math.max(0,x.p+ +D.k))});document.querySelector(`[data-g="${D.g}"][data-k="${D.k}"]`)?.focus({preventScroll:true})}
+ if(D.ge)editar(D.ge);if(b.id==='xc'||(D.x&&D.x===ed))editar(null);
+ if(b.id==='z1')$('z2').hidden=!$('z2').hidden;
+ if(b.id==='z2'){clearTimeout(vt);vt=0;for(const k of Object.keys(S))if(!['cfg','foto','plano'].includes(k))delete S[k];keep();draw();$('z2').hidden=true;$('verso').value='';toast('Tudo limpo.')}
+ if(b.id==='pc'){const t=M.map((_,i)=>(mo(i).v||'').trim()).filter(Boolean).join('\n\n');(navigator.clipboard?.writeText(t)||Promise.reject()).then(()=>toast('Poema copiado.'),()=>toast('Não consegui copiar. Selecione o texto e copie.'))}
+});
+$('xm').innerHTML=M.map((n,i)=>`<option value="${i}">${n}</option>`).join('');$('xm').value=me;
+const editar=id=>{const x=id&&S[id];ed=x?id:null;err('xr','');$('xn').value=x?x.n:'';$('xq').value=x?x.q:'';$('xm').value=x?x.m:me;$('xl').textContent=x?'Editar meta':'Nova meta';$('xa').textContent=x?'Salvar alterações':'Adicionar meta';$('xc').hidden=!x;$('xa').classList.toggle('f',!x);if(x){$('xe').scrollIntoView({block:'center'});$('xn').focus({preventScroll:true})}};
+$('xe').addEventListener('submit',e=>{e.preventDefault();if(lock)return;const n=$('xn').value.trim(),q=$('xq').value.trim()?num($('xq').value):1,o=ed?S[ed]:null;if(!n)return err('xr','Escreva a meta.');if(!(Number.isInteger(q)&&q>0&&q<=100))return err('xr','Os passos precisam ser um número inteiro de 1 a 100.');me=+$('xm').value;const p=o?Math.min(o.p,q):0,id=ed||'e-'+Date.now();editar(null);save(id,{n,q,p,m:me});toast(o?'Meta atualizada.':'Meta pendurada.')});
+const abreR=v=>{$('rf').hidden=!v;$('ro').hidden=v;$('ro').setAttribute('aria-expanded',v);if(v)$('rn').focus();else{$('rf').reset();err('re','')}};
+$('rf').addEventListener('submit',e=>{e.preventDefault();if(lock)return;const n=$('rn').value.trim(),q=num($('rq').value);if(!n)return err('re','Dê um nome ao ritual.');if(!(Number.isInteger(q)&&q>0&&q<=31))return err('re','Use um número inteiro de 1 a 31.');save('cfg',{...S.cfg,['x-'+Date.now()]:{n,q,a:$('ra').value,i:m}});abreR(false);toast('Ritual adicionado.')});
+const err=(i,t)=>{$(i).textContent=t;$(i).hidden=!t};
+$('df').addEventListener('submit',e=>{e.preventDefault();if(lock)return;const v=num($('dv').value),q=num($('dt').value),p=$('dp').value?num($('dp').value):0,j=$('dj').value?num($('dj').value):0;
+ if(!(v>0))return err('de','Informe um valor mensal maior que zero.');if(!(Number.isInteger(q)&&q>0&&q<=600))return err('de','O total de parcelas precisa ser um número inteiro de 1 a 600.');if(!(Number.isInteger(p)&&p>=0&&p<=q))return err('de','As parcelas pagas não podem passar do total.');if(!(j>=0))return err('de','Confira os juros.');
+ err('de','');save('d-'+Date.now(),{n:$('dn').value.trim()||'Parcela',v,q,p,j});e.target.reset()});
+$('wf').addEventListener('submit',e=>{e.preventDefault();if(lock)return;const v=num($('wv').value);if(!(v>0))return err('we','Informe um preço maior que zero.');err('we','');save('w-'+Date.now(),{n:$('wn').value.trim()||'Compra',v,c:Date.now(),s:''});e.target.reset()});
+$('aj').addEventListener('change',e=>{if(lock)return;const c=e.target.dataset,id=c.c||c.q,o={...S.cfg},x={...o[id]};if(c.c)x.n=e.target.value.trim();else{const q=Math.round(num(e.target.value));if(!(q>=0&&q<=31)){toast('Use um número de 0 a 31.');e.target.value=rit().find(r=>r.id===id).q;return}x.q=q}o[id]=x;save('cfg',o)});
+// arquivo de backup: tudo que entra é conferido campo a campo
+const tx=(v,n)=>String(v??'').slice(0,n),nu=(v,a,b,d=0)=>typeof v==='number'&&Number.isFinite(v)?Math.min(b,Math.max(a,v)):d,it=(v,a,b,d)=>Math.round(nu(v,a,b,d)),idok=k=>/^[\w-]{1,40}$/.test(k)&&k!=='__proto__';
+function limpa(o){
+ if(o?.app!=='varal27'||!o.S||typeof o.S!=='object')throw 0;const R={};
+ for(const [k,v] of Object.entries(o.S)){if(!v||typeof v!=='object'||v.del)continue;const t=nu(v.t,0,1e14,1);let z;
+  if(/^m([1-9]|1[0-2])$/.test(k)){z={ok:!!v.ok,v:tx(v.v,600),r:{}};for(const [a,b] of Object.entries(v.r||{}))if(idok(a))z.r[a]=it(b,0,999)}
+  else if(/^d-\d+$/.test(k)){const q=it(v.q,1,600,1);z={n:tx(v.n,60),v:nu(v.v,0,1e12),q,p:it(v.p,0,q),j:nu(v.j,0,1000)}}
+  else if(/^w-\d+$/.test(k))z={n:tx(v.n,60),v:nu(v.v,0,1e12),c:nu(v.c,0,1e14),s:['n','s'].includes(v.s)?v.s:''};
+  else if(/^e-\d+$/.test(k)){const q=it(v.q,1,100,1);z={n:tx(v.n,100),q,p:it(v.p,0,q),m:it(v.m,0,11)}}
+  else if(k==='foto'){if(!/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(v.src||'')||v.src.length>4e5)continue;z={src:v.src,ar:nu(v.ar,.1,10,1),x:nu(v.x,0,1,.5),y:nu(v.y,0,1,.5),z:nu(v.z,1,4,1)}}
+  else if(k==='cfg'){z={};for(const [a,c] of Object.entries(v))if(idok(a)&&c&&typeof c==='object'){z[a]={};if(c.n!=null)z[a].n=tx(c.n,50);if(c.q!=null)z[a].q=it(c.q,0,31);if(a.startsWith('x-')){z[a].a=tx(c.a,30);z[a].i=it(c.i,0,11)}}}
+  else if(k==='plano'){const par=(l,n)=>(Array.isArray(l)?l:[]).slice(0,n).map(x=>[tx(x?.[0],160),tx(x?.[1],240)]);z={mi:par(v.mi,12),fora:par(v.fora,20),rit:(Array.isArray(v.rit)?v.rit:[]).filter(x=>x&&idok(x.id)&&!x.id.startsWith('x-')).slice(0,40).map(x=>({id:x.id,a:tx(x.a,30),n:tx(x.n,50),q:it(x.q,0,31,1),w:tx(x.w,200)}))}}
+  else continue;R[k]={...z,t}}
+ if(!Object.keys(R).length)throw 0;return R}
+const hoje=()=>{const d=new Date;return[d.getFullYear(),d.getMonth()+1,d.getDate()].map(x=>String(x).padStart(2,'0')).join('-')};
+$('bx').onclick=()=>{gv();const T=Object.fromEntries(Object.entries(S).filter(([,v])=>!v.del)),u=URL.createObjectURL(new Blob([JSON.stringify({app:'varal27',v:1,em:new Date().toISOString(),S:T})],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download=`varal-2027-backup-${hoje()}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(u),60000);try{localStorage.setItem('varal27-backup',Date.now())}catch{}draw();toast('Backup enviado para os downloads.')};
+let imp=null;document.querySelectorAll('[data-imp]').forEach(b=>b.onclick=()=>$('fb').click());
+const aplica=()=>{const antes=S;S=imp;imp=null;editar(null);keep();draw();toast('Arquivo importado.',()=>{S=antes;keep();draw()})};
+$('fb').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{if(f.size>2e6)throw 0;imp=limpa(JSON.parse(await f.text()))}catch{toast('Este arquivo não é um backup do Varal de 2027.');return}
+ gv();if(!Object.values(S).some(v=>!v.del))return aplica();
+ const n=p=>Object.keys(imp).filter(k=>k.startsWith(p)).length;$('ix').textContent=`O arquivo traz ${n('e-')} metas extras, ${n('d-')} parcelas e ${Object.values(imp).filter(v=>v.v&&typeof v.v==='string').length} versos. Tudo que está neste aparelho será substituído.`;$('id').showModal()});
+$('ic').onclick=()=>{imp=null;$('id').close()};$('io').onclick=()=>{$('id').close();aplica()};
+$('bz').onclick=()=>save('plano',{rit:[],mi:M.map(()=>['','']),fora:[]});
+const edM=v=>{$('mf').hidden=!v;$('me1').parentElement.hidden=v;if(v){const x=S.plano?.mi?.[m]||['',''];$('mn').value=x[0];$('mw').value=x[1];$('mn').focus()}};
+$('me1').onclick=()=>edM(true);$('mc').onclick=()=>edM(false);
+$('mf').addEventListener('submit',e=>{e.preventDefault();const p=S.plano||{rit:[],fora:[]},mi=M.map((_,i)=>p.mi?.[i]||['','']);mi[m]=[$('mn').value.trim(),$('mw').value.trim()];edM(false);save('plano',{...p,mi})});
+try{const o=JSON.parse(ler(LS)||'{}');S=o.S&&typeof o.S==='object'?o.S:{}}catch{}
+addEventListener('storage',e=>{if(e.key===LS&&e.newValue)try{S=JSON.parse(e.newValue).S||{};draw()}catch{}});
+lock=false;st('Guardado neste aparelho.');draw();rota();navigator.storage?.persist?.();
+let pi;addEventListener('beforeinstallprompt',e=>{e.preventDefault();pi=e;$('ins').hidden=false});$('ins').onclick=async()=>{await pi?.prompt();$('ins').hidden=true};addEventListener('appinstalled',()=>$('ins').hidden=true);
+if('serviceWorker'in navigator&&/^https?:/.test(location.protocol)){let troca=false;const tinha=!!navigator.serviceWorker.controller;
+ navigator.serviceWorker.register('sw.js').then(g=>{const av=w=>{$('nv').hidden=false;$('nb').onclick=()=>{troca=true;gv();w.postMessage('atualizar')}};if(g.waiting&&tinha)av(g.waiting);g.addEventListener('updatefound',()=>{const w=g.installing;w?.addEventListener('statechange',()=>{if(w.state==='installed'&&navigator.serviceWorker.controller)av(w)})});document.addEventListener('visibilitychange',()=>{if(!document.hidden)g.update().catch(()=>{})})}).catch(()=>{});
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{if(troca)location.reload()})}
+setInterval(()=>{if(!document.hidden&&!document.activeElement?.closest?.('main button,input,textarea,select'))draw()},60000);
+}
+</script></body></html>
