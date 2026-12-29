@@ -19,7 +19,7 @@ h1{font-size:clamp(32px,8vw,48px)}h2{font-size:26px}h3{font-size:19px}p{margin:0
 button,input,textarea,select{font:inherit;color:inherit}
 button{min-height:44px;min-width:44px;border:2px solid var(--ink);background:var(--bg);border-radius:4px;font-weight:700;cursor:pointer;padding:6px 14px}
 button.p{background:var(--ink);color:var(--bg)}button:disabled{opacity:.45}
-input,textarea,select{width:100%;font-size:17px;min-height:46px;border:2px solid var(--ink);border-radius:4px;background:var(--bg);padding:8px 10px}
+input:not([type=checkbox]),textarea,select{width:100%;font-size:17px;min-height:46px;border:2px solid var(--ink);border-radius:4px;background:var(--bg);padding:8px 10px}
 :focus-visible{outline:3px solid var(--red);outline-offset:2px}
 label{font-weight:600;font-size:15px;display:grid;gap:4px}[hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
@@ -70,11 +70,12 @@ dialog{border:3px solid var(--ink);border-radius:4px;background:var(--bg);color:
 .dots i{width:20px;height:20px;border:2px solid var(--ink);border-radius:3px;transform:rotate(-3deg)}.dots i.on{background:var(--red);border-color:var(--red)}.dots span{margin-left:6px;font-weight:600;font-size:15px}
 </style>
 <section class="w" id="bv" hidden><div class="uma" style="margin:0;display:grid;gap:12px"><h2>Pendure o seu plano</h2><p>Traga o arquivo com as suas metas, ou comece do zero e escreva cada uma aqui mesmo.</p><div class="bt"><button class="p" data-imp>Importar arquivo</button><button id="bz">Começar do zero</button></div></div></section>
+<section id="cmB" style="background:var(--redbg);color:#fff" hidden><div class="w" style="padding-block:18px;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center"><b id="cmT" style="font-size:19px"></b><button data-fechar style="background:#fff;color:#17130f;border-color:#fff">Fechar o mês</button></div></section>
 <section class="miss"><div class="w"><h2 id="mt"></h2><p id="mx" style="font-size:20px;line-height:1.35;font-weight:600"></p><p id="mp"></p><div class="bt"><button id="mb"></button><button id="me1" class="cl">Editar missão</button></div><form id="mf" hidden style="display:grid;gap:12px"><label for="mn">Missão do mês<textarea id="mn" rows="2" maxlength="160" required></textarea></label><label for="mw">Por que ela importa<textarea id="mw" rows="2" maxlength="240"></textarea></label><div class="bt"><button>Salvar missão</button><button type="button" id="mc" class="cl">Cancelar</button></div></form></div></section>
 <section class="w"><p class="uma" id="uma"></p><h2 style="margin-top:22px">Rituais do mês</h2><div id="rit"></div>
 <button id="ro" aria-expanded="false" aria-controls="rf" style="margin-top:18px;width:100%;min-height:52px;border-style:dashed">+ Adicionar ritual</button>
 <form class="form" id="rf" hidden><label class="f" for="rn">Nome do ritual<input id="rn" required maxlength="50" placeholder="Ex.: ler antes de dormir"></label><label for="ra">Área<select id="ra"><option>Saúde</option><option>Trabalho</option><option>Família</option><option>Casamento</option><option>Amigos</option><option>Financeiro</option><option>Desejo</option><option>Pessoal</option></select></label><label for="rq">Vezes por mês<input id="rq" required inputmode="numeric" placeholder="4"></label><p class="f mut" id="ri" style="font-size:15px"></p><p class="f" id="re" role="alert" style="color:var(--red);font-weight:700" hidden></p><button type="button" id="rc">Cancelar</button><button class="p">Salvar ritual</button></form></section>
-<section class="w" style="padding-top:0"><label for="verso"><h2 id="vt"></h2><span class="mut" style="font-weight:400">Uma linha, no máximo quatro. Em dezembro, os doze viram o seu poema.</span></label><textarea id="verso" rows="4" maxlength="600" style="margin-top:10px"></textarea></section>
+<section class="w" style="padding-top:0"><label for="verso"><h2 id="vt"></h2><span class="mut" style="font-weight:400">Uma linha, no máximo quatro. Em dezembro, os doze viram o seu poema.</span></label><textarea id="verso" rows="4" maxlength="600" style="margin-top:10px"></textarea><button id="cmO" data-fechar style="margin-top:22px;width:100%;min-height:52px"></button></section>
 </main>
 
 <main id="extra" hidden>
@@ -105,6 +106,9 @@ select{appearance:auto}
 <section class="hero"><div class="w casa"><div class="fig" id="cf"><svg><use href="#s9"/></svg><svg><use href="#s9"/></svg></div><div><h1 style="font-size:clamp(26px,6.5vw,44px)" id="ct"></h1><p id="cx" style="margin-top:8px"></p></div></div></section>
 <section class="w"><h2>Parcelas</h2><p class="mut">Os juros maiores aparecem primeiro, porque custam mais a cada mês.</p><div id="dl"></div>
 <form class="form" id="df"><label class="f" for="dn">Nome da parcela<input id="dn" required maxlength="60" placeholder="Ex.: cartão, empréstimo"></label><label for="dv">Valor por mês<input id="dv" required inputmode="decimal" placeholder="0,00"></label><label for="dj">Juros ao mês, em %<input id="dj" inputmode="decimal" placeholder="Opcional"></label><label for="dt">Total de parcelas<input id="dt" required inputmode="numeric"></label><label for="dp">Já pagas<input id="dp" inputmode="numeric" placeholder="0"></label><p class="f" id="de" role="alert" style="color:var(--red);font-weight:700" hidden></p><button class="p f">Adicionar parcela</button></form></section>
+<section style="background:#a9d3a0;color:#17130f" class="cof"><style>.cof .mut{color:#17130f}.cof input{background:#fff;color:#17130f;border-color:#17130f}.cof input::placeholder{color:#6a6258}.cof button{background:#fff;color:#17130f;border-color:#17130f}.cof button.p{background:#17130f;color:#fff}.cof .bar{border-color:#17130f;background:#fff}.cof .bar i{background:#c4281c}.cof .it{border-color:#17130f55}.cof summary{color:#17130f}</style><div class="w"><h2>Cofrinho da casa</h2><p id="kt" style="margin-top:4px"></p><div class="bar" id="kb" style="margin-top:12px" hidden><i></i></div><p id="kp" style="margin-top:8px"></p>
+<form class="form" id="kf"><label class="f" for="kv">Valor<input id="kv" required inputmode="decimal" placeholder="0,00"></label><p class="f" id="ke" role="alert" style="font-weight:700" hidden></p><button type="button" id="kr">Retirei</button><button class="p">Guardei</button></form>
+<form class="form" id="kg"><label for="km">Meta da entrada<input id="km" required inputmode="decimal" placeholder="0,00"></label><button>Salvar meta</button><p class="f" id="kq" role="alert" style="font-weight:700" hidden></p></form><details id="kd"><summary>Movimentos</summary><div id="kl"></div></details></div></section>
 <section style="background:var(--soft)"><div class="w"><h2>Espera de 48 horas</h2><p class="mut">Deu vontade de comprar? Pendure aqui antes. Depois de dois dias, você decide com a cabeça fria.</p>
 <form class="form" id="wf"><label for="wn">O que é<input id="wn" required maxlength="60"></label><label for="wv">Quanto custa<input id="wv" required inputmode="decimal" placeholder="0,00"></label><p class="f" id="we" role="alert" style="color:var(--red);font-weight:700" hidden></p><button class="p f">Pendurar por 48 horas</button></form><p id="ws" style="font-weight:700"></p><div id="wl"></div></div></section>
 </main>
@@ -112,9 +116,9 @@ select{appearance:auto}
 <main id="poema" hidden>
 <style>
 .pg{background:#f3a9b5;color:#17130f}.pg ol{list-style:none;margin:22px 0;padding:0;display:grid;gap:18px}
-.pg li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;align-items:start;font-size:19px;white-space:pre-wrap;overflow-wrap:anywhere}.pg li svg{width:52px;height:52px;fill:#17130f;--p:#f3a9b5}.pg li.v{opacity:.55}.pg button{background:#17130f;color:#fff;border-color:#17130f}
+.pg li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;align-items:start;font-size:19px;white-space:pre-wrap;overflow-wrap:anywhere}.pg li svg{width:52px;height:52px;fill:#17130f;--p:#f3a9b5}.pg li.v{opacity:.55}.pg button:not(#pc){background:#17130f;color:#fff;border-color:#17130f}
 </style>
-<section class="pg"><div class="w"><h1>O poema do ano</h1><p id="pn" style="margin-top:8px"></p><ol id="pl"></ol><button id="pc">Copiar o poema</button></div></section>
+<section class="pg"><div class="w"><h1>O poema do ano</h1><p id="pn" style="margin-top:8px"></p><ol id="pl"></ol><div class="bt"><button id="po">Criar pôster</button><button id="pc" style="background:#f3a9b5;color:#17130f">Copiar o poema</button></div></div></section>
 </main>
 
 <main id="ano" hidden>
@@ -128,7 +132,7 @@ summary{min-height:44px;font-weight:700;cursor:pointer;padding:10px 0}
 <section class="w"><h1>O ano por área</h1><p class="mut" style="margin-top:8px">Cada quadro é um mês. Quanto mais cheio, mais perto da meta.</p><div class="g m" style="margin-top:18px" aria-hidden="true"><span>J</span><span>F</span><span>M</span><span>A</span><span>M</span><span>J</span><span>J</span><span>A</span><span>S</span><span>O</span><span>N</span><span>D</span></div><div id="al"></div>
 <details><summary>Ajustar metas mensais</summary><p class="mut">Mude o nome ou a quantidade por mês. Zero esconde o ritual.</p><div id="aj"></div></details>
 <section id="bk" style="margin-top:28px"><h2>Backup</h2><p class="mut" id="bt1" style="margin-top:4px"></p><div class="bt" style="margin-top:12px"><button class="p" id="bx">Salvar backup</button><button data-imp>Importar arquivo</button><button id="ins" hidden>Instalar o app</button></div></section>
-<details><summary>Limpar os dados de teste</summary><p>Apaga marcações, parcelas, desejos, versos e as metas do Varal extra. Seu plano, seus rituais e sua foto ficam. Não dá para desfazer.</p><button id="z1" style="margin-top:10px">Apagar tudo</button><button id="z2" class="p" style="margin:10px 0 0 8px" hidden>Confirmar: apagar tudo</button></details></section>
+<details><summary>Apagar marcações e registros</summary><p>Apaga marcações, versos, parcelas, cofrinho, desejos de compra e metas do Varal extra. Seu plano, seus rituais e sua foto ficam.</p><p id="zt" style="font-weight:700;margin-top:10px"></p><button id="z1" style="margin-top:10px">Apagar</button><button id="z2" class="p" style="margin:10px 0 0 8px" hidden>Confirmar: apagar de vez</button></details></section>
 <section style="background:var(--soft)" id="fo" hidden><div class="w"><h2>O que ficou de fora</h2><div id="fol"></div></div></section>
 </main>
 
@@ -139,6 +143,8 @@ nav a{min-height:58px;display:grid;place-content:center;font-weight:700;color:in
 #nv{position:fixed;left:16px;right:16px;top:calc(12px + env(safe-area-inset-top,0px));max-width:480px;margin:auto;background:#f6c62f;color:#17130f;border:2px solid #17130f;border-radius:4px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;gap:12px;z-index:7}#nv button{background:#17130f;color:#fff;border-color:#17130f}
 #st{text-align:center;font-size:14px;color:var(--mut);padding:0 16px 16px}
 </style>
+<dialog id="cmD" aria-labelledby="cmH"><form id="cmF" style="display:grid;gap:16px"><h2 id="cmH"></h2><div id="cmR"></div><label id="cmK" style="display:flex;gap:10px;align-items:center;font-size:17px"><input type="checkbox" id="cmC" style="width:26px;height:26px;min-height:0;flex:none;accent-color:var(--redbg)"><span id="cmM"></span></label><div id="cmX"></div><label for="cmV">O verso do mês<textarea id="cmV" rows="3" maxlength="600"></textarea></label><button class="p">Fechar o mês</button><button type="button" id="cmN">Agora não</button></form></dialog>
+<dialog id="pd" aria-labelledby="ph1" style="width:min(520px,calc(100vw - 24px))"><div style="display:grid;gap:14px"><h2 id="ph1">Pôster do poema</h2><div id="pv" style="display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory"></div><p class="mut" id="pq" style="font-size:15px"></p><label for="ps">O que mostrar<select id="ps"></select></label><label for="pa">Assinatura<input id="pa" maxlength="40" placeholder="Seu nome ou @perfil"></label><button class="p" id="pz">Compartilhar</button><div class="bt"><button id="pw">Baixar</button><button id="px">Fechar</button></div></div></dialog>
 <input type="file" id="fb" accept=".json,application/json" hidden>
 <dialog id="id" aria-labelledby="ih"><div style="display:grid;gap:14px"><h2 id="ih">Importar este arquivo?</h2><p id="ix"></p><button class="p" id="io">Substituir e importar</button><button id="ic">Cancelar</button></div></dialog>
 <div id="nv" role="status" hidden><span>Nova versão disponível.</span><button id="nb">Atualizar</button></div>
@@ -160,6 +166,11 @@ const LS='varal27',keep=()=>{try{localStorage.setItem(LS,JSON.stringify({S}));st
 const mo=i=>S['m'+(i+1)]||{},rit=()=>(S.plano?.rit||[]).map(r=>{const c=S.cfg?.[r.id]||{};return{id:r.id,a:r.a,n:c.n||r.n,q:c.q??r.q,w:r.w,i:0}}).concat(Object.entries(S.cfg||{}).filter(([k])=>k.startsWith('x-')).map(([id,c])=>({id,a:c.a||'Pessoal',n:c.n||'Ritual',q:c.q??1,w:'',i:c.i||0,x:1})));
 const itens=k=>Object.entries(S).filter(([i,d])=>i.startsWith(k)&&!d.del);
 const pct=i=>{const a=rit().filter(r=>r.q>0&&r.i<=i),d=mo(i),s=a.reduce((t,r)=>t+Math.min(1,(d.r?.[r.id]||0)/r.q),0);return Math.round((s+(d.ok?1:0))/(a.length+1)*100)};
+const c27=i=>now.getFullYear()===2027&&now.getMonth()===i;
+const dias=x=>{const [a,b,c]=x.split('-').map(Number);return Math.max(0,Math.round((Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())-Date.UTC(a,b-1,c))/864e5))};
+const ult=id=>M.reduce((u,_,i)=>(mo(i).d?.[id]||[]).reduce((a,x)=>x>a?x:a,u),'');
+const ritmo=(t,n)=>{const u=ult(t.id),k=u?dias(u):0,p=[];if(c27(m)&&n<t.q){const f=Math.floor(t.q*now.getDate()/new Date(2027,m+1,0).getDate())-n;p.push(f>0?`${f} abaixo do ritmo.`:'No ritmo.')}if(u&&(c27(m)||now.getFullYear()!==2027))p.push('Última vez: '+(k===0?'hoje':k===1?'ontem':`há ${k} dias`)+'.');return p.join(' ')};
+const aberto=i=>{const d=mo(i);return!d.f&&(d.ok||d.v||Object.values(d.r||{}).some(Boolean)||itens('e-').some(([,x])=>x.m===i&&!x.s&&x.p<x.q))};
 const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 const num=s=>{s=String(s).replace(/[^\d.,]/g,'');if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');else if(/^\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,'');return s===''?NaN:Number(s)};
 function save(id,o){S[id]={...o,t:Math.max(Date.now(),(S[id]?.t||0)+1)};keep();draw()}
@@ -173,32 +184,40 @@ function draw(){
  const c=atual(),ano=now.getFullYear();
  const dias=Math.ceil((new Date(2027,0,1)-now)/864e5);
  $('faixa').textContent=ano<2027?`Ensaio geral: 2027 começa em ${dias} ${dias===1?'dia':'dias'}. Teste à vontade.`:`${M[c]} está com ${pct(c)}% da tinta.`;
- document.querySelectorAll('.fo').forEach((b,i)=>{const p=pct(i);b.setAttribute('aria-pressed',i===m);b.querySelector('.fig').style.setProperty('--v',p+'%');b.lastElementChild.textContent=p+'% de tinta'});
+ document.querySelectorAll('.fo').forEach((b,i)=>{const p=pct(i);b.setAttribute('aria-pressed',i===m);b.querySelector('.fig').style.setProperty('--v',p+'%');b.lastElementChild.textContent=(mo(i).f?'✓ ':'')+p+'% de tinta'});
  const d=mo(m),rs=rit().filter(r=>r.q>0&&r.i<=m);
  document.querySelector('.miss').style.backgroundColor=PAP[m%6];
  $('mt').textContent='Missão de '+M[m].toLowerCase();const mm=S.plano?.mi?.[m]||['',''];$('mx').textContent=mm[0]||'Ainda sem missão. Escolha uma só, a que mais muda o seu mês.';$('mp').textContent=mm[1];$('mb').hidden=!mm[0];$('me1').textContent=mm[0]?'Editar missão':'Escrever missão';$('bv').hidden=!!S.plano;
  const fr=S.plano?.fora||[];$('fo').hidden=!fr.length;$('fol').innerHTML=fr.map(x=>`<p style="margin-top:10px"><b>${esc(x[0])}</b> ${esc(x[1])}</p>`).join('');
- const ub=+(ler('varal27-backup')||0),dd=Math.floor((Date.now()-ub)/864e5);$('bt1').textContent='Os dados ficam só neste aparelho. '+(!ub?'Você ainda não salvou um backup.':dd<1?'Último backup: hoje.':`Último backup há ${dd} ${dd===1?'dia':'dias'}.`)+(ub&&dd>30?' Está na hora de salvar outro.':'');
+ const ub=+(ler('varal27-backup')||0),dd=Math.floor((Date.now()-ub)/864e5);const bkOk=ub+2000>=Math.max(0,...Object.values(S).map(x=>x.t||0))&&ub>0;$('zt').textContent=bkOk?'Backup em dia. Você pode apagar.':'Salve um backup antes. O botão só libera com o backup em dia.';if(!bkOk)$('z2').hidden=true;$('bt1').textContent='Os dados ficam só neste aparelho. '+(!ub?'Você ainda não salvou um backup.':dd<1?'Último backup: hoje.':`Último backup há ${dd} ${dd===1?'dia':'dias'}.`)+(ub&&dd>30?' Está na hora de salvar outro.':'');
  $('mb').textContent=d.ok?'✓ Missão cumprida':'Marcar como cumprida';$('mb').setAttribute('aria-pressed',!!d.ok);$('mb').disabled=lock;
  const n=r=>d.r?.[r.id]||0,falta=rs.filter(r=>n(r)<r.q).sort((a,b)=>n(a)/a.q-n(b)/b.q);
  $('uma').innerHTML=!rs.length?'Nenhum ritual ainda. Adicione o primeiro abaixo.':falta.length?`<b>Se hoje der para fazer só uma coisa:</b> ${esc(falta[0].n)}.`:'<b>Rituais completos.</b> Falta só o verso, se ainda não escreveu.';
- $('rit').innerHTML=rs.map(r=>`<div class="ri"><div><small class="mut">${esc(r.a)}</small><h3>${esc(r.n)}</h3><small class="mut">${esc(r.w)}</small></div><div class="c"><button data-r="${r.id}" data-k="-1" aria-label="Tirar um de ${esc(r.n)}" ${lock||!n(r)?'disabled':''}>−</button><button class="p" data-r="${r.id}" data-k="1" aria-label="Somar um em ${esc(r.n)}" ${lock?'disabled':''}>+</button></div><div class="dots">${Array.from({length:Math.max(0,r.q)},(_,i)=>`<i class="${i<n(r)?'on':''}"></i>`).join('')}<span>${n(r)} de ${r.q}</span>${r.x?`<button data-e="${r.id}" aria-label="Excluir ${esc(r.n)}" style="margin-left:auto" ${lock?'disabled':''}>Excluir</button>`:''}</div></div>`).join('');
+ $('rit').innerHTML=rs.map(r=>`<div class="ri"><div><small class="mut">${esc(r.a)}</small><h3>${esc(r.n)}</h3><small class="mut">${esc(r.w)}</small></div><div class="c"><button data-r="${r.id}" data-k="-1" aria-label="Tirar um de ${esc(r.n)}" ${lock||!n(r)?'disabled':''}>−</button><button class="p" data-r="${r.id}" data-k="1" aria-label="Somar um em ${esc(r.n)}" ${lock?'disabled':''}>+</button></div><div class="dots">${Array.from({length:Math.max(0,r.q)},(_,i)=>`<i class="${i<n(r)?'on':''}"></i>`).join('')}<span>${n(r)} de ${r.q}</span>${ritmo(r,n(r))?`<small class="mut" style="width:100%">${ritmo(r,n(r))}</small>`:''}${r.x?`<button data-e="${r.id}" aria-label="Excluir ${esc(r.n)}" style="margin-left:auto" ${lock?'disabled':''}>Excluir</button>`:''}</div></div>`).join('');
+ const pen=M.findIndex((_,i)=>i<(ano<2027?0:ano>2027?12:c)&&aberto(i));$('cmB').hidden=pen<0;if(pen>=0){$('cmT').textContent=`${M[pen]} terminou. Falta fechar o mês.`;$('cmB').querySelector('button').dataset.fechar=pen}
+ $('cmO').hidden=m>c;$('cmO').dataset.fechar=m;$('cmO').textContent=d.f?`✓ ${M[m]} fechado. Rever`:`Fechar ${M[m].toLowerCase()}`;
  $('ri').textContent=m?`Vale de ${M[m].toLowerCase()} a dezembro. Os meses anteriores não mudam.`:'Vale para o ano todo.';
  $('vt').textContent='Verso de '+M[m].toLowerCase();$('verso').disabled=lock;if(document.activeElement!==$('verso'))$('verso').value=d.v||'';
  const fo=S.foto,tem=fo&&!fo.del&&/^data:image\/jpeg;base64,/.test(fo.src||'');$('pi').hidden=!tem;$('pm').firstElementChild.style.display=tem?'none':'';$('pt').textContent=tem?'O dono deste varal':'Colocar minha foto';$('pf').disabled=lock;if(tem)por($('pi'),fo);
  // extra
- const xs=itens('e-'),feita=x=>x.p>=x.q,tf=xs.filter(([,x])=>feita(x)).length;
+ const xt=itens('e-'),xs=xt.filter(([,x])=>!x.s),feita=x=>x.p>=x.q,tf=xs.filter(([,x])=>feita(x)).length;
  $('xt').textContent=xs.length?`${tf} de ${xs.length} ${xs.length===1?'meta concluída':'metas concluídas'} no ano.`:'As pequenas metas do ano. Toque num mês e pendure a primeira.';
  $('xf').innerHTML=M.map((n,i)=>{const a=xs.filter(([,x])=>x.m===i),k=a.filter(([,x])=>feita(x)).length;return`<div class="${i===me?'on':''}"><button data-f="${i}" style="--p:${PAP[i%6]};width:100%" aria-pressed="${i===me}" aria-label="${n}: ${k} de ${a.length} concluídas"><b>${n.slice(0,3)}</b><span>${a.length?k+'/'+a.length:'–'}</span></button></div>`}).join('');
- const xa=xs.filter(([,x])=>x.m===me).sort((a,b)=>feita(a[1])-feita(b[1])||(a[0]<b[0]?-1:1)),xk=xa.filter(([,x])=>feita(x)).length;
+ const xso=xt.filter(([,x])=>x.s&&x.m===me),xa=xs.filter(([,x])=>x.m===me).sort((a,b)=>feita(a[1])-feita(b[1])||(a[0]<b[0]?-1:1)),xk=xa.filter(([,x])=>feita(x)).length;
  $('xb').style.backgroundColor=PAP[me%6];$('xh').textContent=M[me];$('xs').textContent=xa.length?`${xk} de ${xa.length} ${xa.length===1?'concluída':'concluídas'}.`:'Nenhuma meta pendurada neste mês.';
- $('xi').innerHTML=xa.map(([i,x])=>`<div class="ex ${feita(x)?'ok':''}"><h3>${esc(x.n)}</h3>${x.q>1?`<div class="bar"><i style="width:${x.p/x.q*100}%"></i></div><span>${feita(x)?'Concluída: ':''}${x.p} de ${x.q} passos</span>`:feita(x)?'<span>Concluída</span>':''}<div class="bt">${x.q>1?`<button data-g="${i}" data-k="-1" aria-label="Voltar um passo" ${lock||!x.p?'disabled':''}>−</button><button class="p" data-g="${i}" data-k="1" ${lock||feita(x)?'disabled':''}>+ Passo</button>`:feita(x)?`<button data-g="${i}" data-k="-1" ${lock?'disabled':''}>Reabrir</button>`:`<button class="p" data-g="${i}" data-k="1" ${lock?'disabled':''}>Concluir</button>`}<button data-ge="${i}" ${lock?'disabled':''}>Editar</button><button data-x="${i}" ${lock?'disabled':''}>Excluir</button></div></div>`).join('');
+ $('xi').innerHTML=xa.map(([i,x])=>`<div class="ex ${feita(x)?'ok':''}"><h3>${esc(x.n)}</h3>${x.a&&!feita(x)?`<small>Adiada ${x.a} ${x.a===1?'vez':'vezes'}${x.a>1?'. Ainda faz sentido?':''}</small>`:''}${x.q>1?`<div class="bar"><i style="width:${x.p/x.q*100}%"></i></div><span>${feita(x)?'Concluída: ':''}${x.p} de ${x.q} passos</span>`:feita(x)?'<span>Concluída</span>':''}<div class="bt">${x.q>1?`<button data-g="${i}" data-k="-1" aria-label="Voltar um passo" ${lock||!x.p?'disabled':''}>−</button><button class="p" data-g="${i}" data-k="1" ${lock||feita(x)?'disabled':''}>+ Passo</button>`:feita(x)?`<button data-g="${i}" data-k="-1" ${lock?'disabled':''}>Reabrir</button>`:`<button class="p" data-g="${i}" data-k="1" ${lock?'disabled':''}>Concluir</button>`}<button data-ge="${i}" ${lock?'disabled':''}>Editar</button><button data-x="${i}" ${lock?'disabled':''}>Excluir</button></div></div>`).join('')+xso.map(([i,x])=>`<div class="ex"><h3 class="mut">${esc(x.n)}</h3><span class="mut">Solta no fechamento do mês</span><div class="bt"><button data-gs="${i}">Retomar</button><button data-x="${i}">Excluir</button></div></div>`).join('');
  // dinheiro
  const ds=itens('d-').sort((a,b)=>(a[1].p>=a[1].q)-(b[1].p>=b[1].q)||(b[1].j||0)-(a[1].j||0));
- const tot=ds.reduce((s,[,x])=>s+x.q*x.v,0),pg=ds.reduce((s,[,x])=>s+x.p*x.v,0),liv=ds.filter(([,x])=>x.p>=x.q).reduce((s,[,x])=>s+x.v,0),cp=tot?Math.floor(pg/tot*100):0;
+ const tot=ds.reduce((s,[,x])=>s+x.q*x.v,0),pg=ds.reduce((s,[,x])=>s+x.p*x.v,0),cs=itens('c-').sort((a,b)=>b[1].c-a[1].c),gu=cs.reduce((s,[,x])=>s+x.v,0),mt=S.casa?.v||0,liv=ds.filter(([,x])=>x.p>=x.q).reduce((s,[,x])=>s+x.v,0),cp=tot+mt?Math.floor((pg+Math.min(gu,mt))/(tot+mt)*100):0;
  $('cf').style.setProperty('--v',cp+'%');
- $('ct').textContent=!tot?'Parcelas em dia':cp===100?'Parcelas quitadas':`Faltam ${brl(tot-pg)}`;
- $('cx').textContent=!tot?'Cadastre a primeira parcela. A casa ganha tinta a cada pagamento.':liv?`${brl(liv)} por mês já ficaram livres e podem ir para a casa.`:`${cp}% das parcelas pagas. A casa ganha tinta a cada pagamento.`;
+ $('ct').textContent=tot&&pg<tot?`Faltam ${brl(tot-pg)}`:mt?(gu>=mt?'A entrada está completa':`Faltam ${brl(mt-gu)} para a casa`):tot?'Parcelas quitadas':'Parcelas em dia';
+ $('cx').textContent=!tot&&!mt?'Cadastre a primeira parcela. A casa ganha tinta a cada pagamento.':`${liv?brl(liv)+' por mês já ficaram livres. ':''}A casa está com ${cp}% da tinta${mt&&tot?', somando parcelas e cofrinho':''}.`;
+ const fal=Math.max(0,mt-gu),jr=ds.some(([,x])=>x.p<x.q&&x.j>0);
+ $('kt').textContent=mt?`${brl(gu)} de ${brl(mt)}`:gu?`${brl(gu)} guardados. Defina a meta da entrada.`:'Defina a meta da entrada e registre o que for guardando.';$('kt').style.cssText='margin-top:4px;font-size:20px;font-weight:700';
+ $('kb').hidden=!mt;$('kb').firstElementChild.style.width=(mt?Math.min(100,gu/mt*100):0)+'%';
+ $('kp').textContent=[fal&&liv?`Guardando os ${brl(liv)} que ficaram livres, faltam ${Math.ceil(fal/liv)} ${Math.ceil(fal/liv)===1?'mês':'meses'}.`:'',jr?'Você ainda tem parcela com juros. Compare: quitar antes pode sair mais barato do que guardar.':''].filter(Boolean).join(' ');
+ if(document.activeElement!==$('km'))$('km').value=mt?mt.toLocaleString('pt-BR',{minimumFractionDigits:2}):'';
+ $('kd').hidden=!cs.length;$('kl').innerHTML=cs.map(([i,x])=>`<div class="it"><div class="l"><span>${new Date(x.c).toLocaleDateString('pt-BR')}</span><b>${x.v<0?'Retirada de '+brl(-x.v):brl(x.v)}</b><button data-x="${i}">Excluir</button></div></div>`).join('');
  $('dl').innerHTML=ds.map(([i,x])=>`<div class="it"><div class="l"><h3>${esc(x.n)}</h3><span>${brl(x.v)} por mês${x.j?`, juros de ${x.j.toLocaleString('pt-BR')}%`:''}</span></div><div class="bar"><i style="width:${x.p/x.q*100}%"></i></div><span>${x.p>=x.q?'Quitada':`${x.p} de ${x.q} pagas, faltam ${brl((x.q-x.p)*x.v)}`}</span><div class="bt"><button class="p" data-d="${i}" data-k="1" ${x.p>=x.q?'disabled':''}>Paguei uma</button><button data-d="${i}" data-k="-1" ${x.p?'':'disabled'}>Voltar uma</button><button data-x="${i}">Excluir</button></div></div>`).join('');
  const ws=itens('w-').sort((a,b)=>b[1].c-a[1].c),eco=ws.filter(([,x])=>x.s==='n').reduce((s,[,x])=>s+x.v,0);
  $('ws').textContent=eco?`Você já deixou de gastar ${brl(eco)}.`:'';
@@ -206,11 +225,11 @@ function draw(){
  // poema
  const vs=M.map((_,i)=>(mo(i).v||'').trim()),q=vs.filter(Boolean).length;
  $('pn').textContent=q?`${q} de 12 versos escritos.`:'Ainda em branco. O primeiro verso nasce na aba Mês.';
- $('pl').innerHTML=vs.map((v,i)=>`<li class="${v?'':'v'}"><svg aria-hidden="true"><use href="#s${i+1}"/></svg><span>${v?esc(v):M[i]}</span></li>`).join('');$('pc').disabled=!q;
+ $('pl').innerHTML=vs.map((v,i)=>`<li class="${v?'':'v'}"><svg aria-hidden="true"><use href="#s${i+1}"/></svg><span>${v?esc(v):M[i]}</span></li>`).join('');$('pc').disabled=!q;$('po').disabled=!q;
  // ano
  $('al').innerHTML=rit().filter(r=>r.q>0).map(r=>{const a=M.map((_,i)=>mo(i).r?.[r.id]||0),t=a.reduce((x,y)=>x+y,0);return`<div class="ar"><div class="l"><h3>${esc(r.n)}</h3><b style="white-space:nowrap">${t} de ${r.q*(12-r.i)}</b></div><div class="g">${a.map((v,i)=>i<r.i?`<i style="opacity:.25" title="${M[i]}: ainda não existia"></i>`:`<i title="${M[i]}: ${v} de ${r.q}"><b style="height:${Math.min(100,v/r.q*100)}%"></b></i>`).join('')}</div></div>`}).join('');
  if(!$('aj').contains(document.activeElement))$('aj').innerHTML=rit().map(r=>`<div class="aj"><input id="n-${r.id}" data-c="${r.id}" maxlength="50" value="${esc(r.n)}" aria-label="Nome do ritual"><input id="q-${r.id}" data-q="${r.id}" inputmode="numeric" value="${r.q}" aria-label="Meta mensal de ${esc(r.n)}"></div>`).join('');
- document.querySelectorAll('form button,#z1,#ro').forEach(b=>b.disabled=lock);
+ document.querySelectorAll('form button,#ro').forEach(b=>b.disabled=lock);$('z1').disabled=!bkOk;
 }
 let ph=null;
 const abrirF=o=>{ph={...o};$('fz').value=ph.z;por($('fi'),ph);$('fx').hidden=!S.foto||!!S.foto.del;if(!$('fd').open)$('fd').showModal()};
@@ -238,7 +257,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(D.m){gv();edM(false);m=+D.m;$('verso').blur();draw();centro();return}
  if(lock)return;
  if(b.id==='mb')save('m'+(m+1),{...mo(m),ok:!mo(m).ok});
- if(D.r){const d=mo(m);save('m'+(m+1),{...d,r:{...d.r,[D.r]:Math.max(0,(d.r?.[D.r]||0)+ +D.k)}});document.querySelector(`[data-r="${D.r}"][data-k="${D.k}"]`)?.focus({preventScroll:true})}
+ if(D.r){atual();const d=mo(m),n=Math.max(0,(d.r?.[D.r]||0)+ +D.k),l=[...(d.d?.[D.r]||[])];if(+D.k>0&&c27(m))l.push(hoje());while(l.length>n)l.pop();save('m'+(m+1),{...d,r:{...d.r,[D.r]:n},d:{...d.d,[D.r]:l}});document.querySelector(`[data-r="${D.r}"][data-k="${D.k}"]`)?.focus({preventScroll:true})}
  if(D.d){const x=S[D.d];save(D.d,{...x,p:Math.min(x.q,Math.max(0,x.p+ +D.k))})}
  if(D.w)save(D.w,{...S[D.w],s:D.s});
  if(D.x){const o=S[D.x];save(D.x,{...o,del:1});toast('Excluído.',()=>save(D.x,{...o}))}
@@ -247,13 +266,15 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(D.f){me=+D.f;if(!ed)$('xm').value=me;draw();document.querySelector(`[data-f="${me}"]`).focus({preventScroll:true})}
  if(D.g){const x=S[D.g];save(D.g,{...x,p:Math.min(x.q,Math.max(0,x.p+ +D.k))});document.querySelector(`[data-g="${D.g}"][data-k="${D.k}"]`)?.focus({preventScroll:true})}
  if(D.ge)editar(D.ge);if(b.id==='xc'||(D.x&&D.x===ed))editar(null);
+ if(D.gs){const {s:_,...x}=S[D.gs];save(D.gs,x)}
+ if('fechar'in D)abreMes(+D.fechar);
  if(b.id==='z1')$('z2').hidden=!$('z2').hidden;
- if(b.id==='z2'){clearTimeout(vt);vt=0;for(const k of Object.keys(S))if(!['cfg','foto','plano'].includes(k))delete S[k];keep();draw();$('z2').hidden=true;$('verso').value='';toast('Tudo limpo.')}
+ if(b.id==='z2'){clearTimeout(vt);vt=0;for(const k of Object.keys(S))if(!['cfg','foto','plano','ass'].includes(k))delete S[k];keep();draw();$('z2').hidden=true;$('verso').value='';toast('Tudo limpo.')}
  if(b.id==='pc'){const t=M.map((_,i)=>(mo(i).v||'').trim()).filter(Boolean).join('\n\n');(navigator.clipboard?.writeText(t)||Promise.reject()).then(()=>toast('Poema copiado.'),()=>toast('Não consegui copiar. Selecione o texto e copie.'))}
 });
 $('xm').innerHTML=M.map((n,i)=>`<option value="${i}">${n}</option>`).join('');$('xm').value=me;
 const editar=id=>{const x=id&&S[id];ed=x?id:null;err('xr','');$('xn').value=x?x.n:'';$('xq').value=x?x.q:'';$('xm').value=x?x.m:me;$('xl').textContent=x?'Editar meta':'Nova meta';$('xa').textContent=x?'Salvar alterações':'Adicionar meta';$('xc').hidden=!x;$('xa').classList.toggle('f',!x);if(x){$('xe').scrollIntoView({block:'center'});$('xn').focus({preventScroll:true})}};
-$('xe').addEventListener('submit',e=>{e.preventDefault();if(lock)return;const n=$('xn').value.trim(),q=$('xq').value.trim()?num($('xq').value):1,o=ed?S[ed]:null;if(!n)return err('xr','Escreva a meta.');if(!(Number.isInteger(q)&&q>0&&q<=100))return err('xr','Os passos precisam ser um número inteiro de 1 a 100.');me=+$('xm').value;const p=o?Math.min(o.p,q):0,id=ed||'e-'+Date.now();editar(null);save(id,{n,q,p,m:me});toast(o?'Meta atualizada.':'Meta pendurada.')});
+$('xe').addEventListener('submit',e=>{e.preventDefault();if(lock)return;const n=$('xn').value.trim(),q=$('xq').value.trim()?num($('xq').value):1,o=ed?S[ed]:null;if(!n)return err('xr','Escreva a meta.');if(!(Number.isInteger(q)&&q>0&&q<=100))return err('xr','Os passos precisam ser um número inteiro de 1 a 100.');me=+$('xm').value;const p=o?Math.min(o.p,q):0,id=ed||'e-'+Date.now();editar(null);save(id,{...o,n,q,p,m:me});toast(o?'Meta atualizada.':'Meta pendurada.')});
 const abreR=v=>{$('rf').hidden=!v;$('ro').hidden=v;$('ro').setAttribute('aria-expanded',v);if(v)$('rn').focus();else{$('rf').reset();err('re','')}};
 $('rf').addEventListener('submit',e=>{e.preventDefault();if(lock)return;const n=$('rn').value.trim(),q=num($('rq').value);if(!n)return err('re','Dê um nome ao ritual.');if(!(Number.isInteger(q)&&q>0&&q<=31))return err('re','Use um número inteiro de 1 a 31.');save('cfg',{...S.cfg,['x-'+Date.now()]:{n,q,a:$('ra').value,i:m}});abreR(false);toast('Ritual adicionado.')});
 const err=(i,t)=>{$(i).textContent=t;$(i).hidden=!t};
@@ -262,15 +283,55 @@ $('df').addEventListener('submit',e=>{e.preventDefault();if(lock)return;const v=
  err('de','');save('d-'+Date.now(),{n:$('dn').value.trim()||'Parcela',v,q,p,j});e.target.reset()});
 $('wf').addEventListener('submit',e=>{e.preventDefault();if(lock)return;const v=num($('wv').value);if(!(v>0))return err('we','Informe um preço maior que zero.');err('we','');save('w-'+Date.now(),{n:$('wn').value.trim()||'Compra',v,c:Date.now(),s:''});e.target.reset()});
 $('aj').addEventListener('change',e=>{if(lock)return;const c=e.target.dataset,id=c.c||c.q,o={...S.cfg},x={...o[id]};if(c.c)x.n=e.target.value.trim();else{const q=Math.round(num(e.target.value));if(!(q>=0&&q<=31)){toast('Use um número de 0 a 31.');e.target.value=rit().find(r=>r.id===id).q;return}x.q=q}o[id]=x;save('cfg',o)});
+// cofrinho
+const mov=k=>{const v=num($('kv').value),g=itens('c-').reduce((a,[,x])=>a+x.v,0);if(!(v>0))return err('ke','Informe um valor maior que zero.');if(k<0&&v>g+.004)return err('ke','A retirada é maior do que o valor guardado.');err('ke','');save('c-'+Date.now(),{v:v*k,c:Date.now()});$('kf').reset();toast(k>0?'Guardado no cofrinho.':'Retirada registrada.')};
+$('kf').addEventListener('submit',e=>{e.preventDefault();mov(1)});$('kr').onclick=()=>mov(-1);
+$('kg').addEventListener('submit',e=>{e.preventDefault();const v=num($('km').value);if(!(v>0))return err('kq','Informe uma meta maior que zero.');err('kq','');$('km').blur();save('casa',{v});toast('Meta da entrada salva.')});
+// fechamento do mês
+let fch=0;
+const abreMes=i=>{gv();fch=i;const d=mo(i),rs=rit().filter(r=>r.q>0&&r.i<=i),n=r=>d.r?.[r.id]||0,g=(t,a)=>a.length?`<p style="margin-top:8px"><b>${t}:</b> ${a.map(r=>esc(r.n)+' ('+n(r)+' de '+r.q+')').join(', ')}.</p>`:'';
+ $('cmH').textContent=`${M[i]}: ${pct(i)}% da tinta`;
+ $('cmR').innerHTML=g('Completos',rs.filter(r=>n(r)>=r.q))+g('Andaram',rs.filter(r=>n(r)&&n(r)<r.q))+g('Parados',rs.filter(r=>!n(r)));
+ const mi=S.plano?.mi?.[i]?.[0];$('cmK').hidden=!mi;$('cmM').textContent='Missão cumprida: '+(mi||'');$('cmC').checked=!!d.ok;$('cmV').value=d.v||'';
+ const p=itens('e-').filter(([,x])=>x.m===i&&!x.s&&x.p<x.q);
+ $('cmX').innerHTML=p.length?'<h3>Metas extras pendentes</h3>'+p.map(([k,x])=>`<label for="s-${k}" style="margin-top:12px"><span>${esc(x.n)}${x.q>1?` (${x.p} de ${x.q})`:''}${x.a>1?`. Já foi adiada ${x.a} vezes.`:''}</span><select id="s-${k}" data-ev="${k}">${i<11?`<option value="l">Levar para ${M[i+1].toLowerCase()}</option>`:''}<option value="s">Soltar</option><option value="c">Já concluí</option><option value="n">Deixar como está</option></select></label>`).join(''):'';
+ $('cmD').showModal();$('cmD').scrollTop=0};
+$('cmN').onclick=()=>$('cmD').close();
+$('cmF').addEventListener('submit',e=>{e.preventDefault();const antes={...S},t=Date.now(),i=fch,k='m'+(i+1);S={...S,[k]:{...mo(i),ok:$('cmK').hidden?!!mo(i).ok:$('cmC').checked,v:$('cmV').value,f:1,t}};
+ for(const q of $('cmX').querySelectorAll('select')){const id=q.dataset.ev,x={...S[id],t};if(q.value==='l'){x.m=i+1;x.a=(x.a||0)+1}else if(q.value==='s')x.s=1;else if(q.value==='c')x.p=x.q;S[id]=x}
+ $('cmD').close();keep();draw();toast(`${M[i]} fechado. Bom momento para um backup.`,()=>{S=antes;keep();draw()})});
+// pôster do poema: 1080 x 1350, formato de post
+let pgs=[],pn=0;const versos=()=>M.map((_,i)=>(mo(i).v||'').trim());
+function simbolo(g,n,x,y,z,papel){g.save();g.translate(x,y);g.scale(z/60,z/60);for(const e of $('s'+n).children){g.fillStyle=e.getAttribute('fill')?papel:'#17130f';const p=new Path2D(e.tagName==='path'?e.getAttribute('d'):'');if(e.tagName==='circle')p.arc(+e.getAttribute('cx'),+e.getAttribute('cy'),+e.getAttribute('r'),0,7);g.fill(p);if(e.getAttribute('stroke')){g.strokeStyle=papel;g.lineWidth=2;g.stroke(p)}}g.restore()}
+const linhas=(g,t,w)=>t.split('\n').flatMap(l=>{const o=[];let a='';for(let p of l.trim().split(/\s+/)){while(g.measureText(p).width>w){let k=p.length-1;while(k>1&&g.measureText(p.slice(0,k)).width>w)k--;if(a){o.push(a);a=''}o.push(p.slice(0,k));p=p.slice(k)}const b=a?a+' '+p:p;if(g.measureText(b).width>w){o.push(a);a=p}else a=b}o.push(a);return o});
+async function poster(){const eu=++pn;await Promise.all([document.fonts.load('60px "Alfa Slab One"'),document.fonts.load('600 40px "Zilla Slab"')]).catch(()=>{});if(eu!==pn)return;
+ const v=versos(),q=$('ps').value,todo=q==='t',est=todo?v.filter(Boolean):[v[+q]],papel=todo?'#f3a9b5':PAP[+q%6],sim=todo?12:+q+1,A=780,L=840,g0=document.createElement('canvas').getContext('2d');
+ let f=todo?48:60,bl,alt;const mede=()=>{g0.font=`600 ${f}px "Zilla Slab",Georgia,serif`;bl=est.map(t=>linhas(g0,t,L));alt=bl.reduce((a,b)=>a+b.length*f*1.3,0)+(bl.length-1)*f*.75};mede();const partiu=()=>bl.some((b,k)=>b.length>est[k].split('\n').length);while((alt>A||partiu())&&f>34){f-=2;mede()}
+ const h=f*1.3,pp=[[]];let y=0;for(const b of bl){const vai=y?y+f*.75:0;if(y&&vai+b.length*h>A){pp.push([]);y=0}else y=vai;for(const l of b){if(y+h>A+1){pp.push([]);y=0}pp.at(-1).push([l,y]);y+=h}}
+ const novos=[];for(let k=0;k<pp.length;k++){const c=document.createElement('canvas');c.width=1080;c.height=1350;const g=c.getContext('2d');g.fillStyle=papel;g.fillRect(0,0,1080,1350);g.strokeStyle='#17130f';g.lineWidth=16;g.strokeRect(38,38,1004,1274);g.lineWidth=4;g.strokeRect(60,60,960,1230);
+  simbolo(g,sim,440,92,200,papel);g.fillStyle='#17130f';g.textAlign='center';g.textBaseline='alphabetic';g.font='68px "Alfa Slab One",Georgia,serif';g.fillText(todo?'O poema de 2027':M[+q],540,376);
+  const u=pp[k],fim=u.length?u.at(-1)[1]+h:0,ini=415+(A-fim)/2;g.font=`600 ${f}px "Zilla Slab",Georgia,serif`;for(const [l,yy] of u)g.fillText(l,540,ini+yy+f*.95);
+  g.font='600 32px "Zilla Slab",Georgia,serif';g.fillText([$('pa').value.trim(),pp.length>1?`${k+1} de ${pp.length}`:''].filter(Boolean).join('  ·  '),540,1258);
+  novos.push(await new Promise(z=>c.toBlob(z,'image/png')))}
+ if(eu!==pn)return;pgs.forEach(p=>URL.revokeObjectURL(p.u));pgs=novos.map((b,k)=>({u:URL.createObjectURL(b),f:new File([b],`varal-2027-${todo?'poema':M[+q].toLowerCase().replace('ç','c')}${novos.length>1?'-'+(k+1):''}.png`,{type:'image/png'})}));
+ $('pv').replaceChildren(...pgs.map((p,k)=>{const i=new Image;i.src=p.u;i.alt=`Pôster, imagem ${k+1} de ${pgs.length}`;i.style.cssText='flex:none;height:min(44vh,400px);aspect-ratio:4/5;scroll-snap-align:center;margin:auto';return i}));
+ $('pq').textContent=pgs.length>1?`O texto ocupa ${pgs.length} imagens. Poste como carrossel.`:'Uma imagem no formato de post do Instagram.';$('pz').hidden=!navigator.canShare?.({files:pgs.map(p=>p.f)})}
+$('po').onclick=()=>{const v=versos();$('ps').innerHTML='<option value="t">Poema inteiro</option>'+v.map((t,i)=>t?`<option value="${i}">Verso de ${M[i].toLowerCase()}</option>`:'').join('');$('pa').value=S.ass?.n||'';$('pd').showModal();poster()};
+$('ps').onchange=poster;$('pa').onchange=()=>{save('ass',{n:$('pa').value.trim()});poster()};$('px').onclick=()=>$('pd').close();
+$('pz').onclick=()=>navigator.share({files:pgs.map(p=>p.f)}).catch(e=>{if(e.name!=='AbortError'){$('pq').textContent='Não consegui compartilhar. Use Baixar.'}});
+$('pw').onclick=()=>{pgs.forEach((p,k)=>setTimeout(()=>{const a=document.createElement('a');a.href=p.u;a.download=p.f.name;a.click()},k*500));$('pq').textContent='Enviado para os downloads.'};
 // arquivo de backup: tudo que entra é conferido campo a campo
 const tx=(v,n)=>String(v??'').slice(0,n),nu=(v,a,b,d=0)=>typeof v==='number'&&Number.isFinite(v)?Math.min(b,Math.max(a,v)):d,it=(v,a,b,d)=>Math.round(nu(v,a,b,d)),idok=k=>/^[\w-]{1,40}$/.test(k)&&k!=='__proto__';
 function limpa(o){
  if(o?.app!=='varal27'||!o.S||typeof o.S!=='object')throw 0;const R={};
  for(const [k,v] of Object.entries(o.S)){if(!v||typeof v!=='object'||v.del)continue;const t=nu(v.t,0,1e14,1);let z;
-  if(/^m([1-9]|1[0-2])$/.test(k)){z={ok:!!v.ok,v:tx(v.v,600),r:{}};for(const [a,b] of Object.entries(v.r||{}))if(idok(a))z.r[a]=it(b,0,999)}
+  if(/^m([1-9]|1[0-2])$/.test(k)){z={ok:!!v.ok,v:tx(v.v,600),r:{}};for(const [a,b] of Object.entries(v.r||{}))if(idok(a))z.r[a]=it(b,0,999);if(v.f)z.f=1;z.d={};for(const [a,l] of Object.entries(v.d||{}))if(idok(a)&&Array.isArray(l))z.d[a]=l.filter(x=>/^2027-\d\d-\d\d$/.test(x)).slice(0,z.r[a]||0)}
+  else if(k==='casa')z={v:nu(v.v,0,1e12)};
+  else if(k==='ass')z={n:tx(v.n,40)};
+  else if(/^c-\d+$/.test(k))z={v:nu(v.v,-1e12,1e12),c:nu(v.c,0,1e14)}
   else if(/^d-\d+$/.test(k)){const q=it(v.q,1,600,1);z={n:tx(v.n,60),v:nu(v.v,0,1e12),q,p:it(v.p,0,q),j:nu(v.j,0,1000)}}
   else if(/^w-\d+$/.test(k))z={n:tx(v.n,60),v:nu(v.v,0,1e12),c:nu(v.c,0,1e14),s:['n','s'].includes(v.s)?v.s:''};
-  else if(/^e-\d+$/.test(k)){const q=it(v.q,1,100,1);z={n:tx(v.n,100),q,p:it(v.p,0,q),m:it(v.m,0,11)}}
+  else if(/^e-\d+$/.test(k)){const q=it(v.q,1,100,1);z={n:tx(v.n,100),q,p:it(v.p,0,q),m:it(v.m,0,11)};if(v.s)z.s=1;if(v.a)z.a=it(v.a,0,99)}
   else if(k==='foto'){if(!/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(v.src||'')||v.src.length>4e5)continue;z={src:v.src,ar:nu(v.ar,.1,10,1),x:nu(v.x,0,1,.5),y:nu(v.y,0,1,.5),z:nu(v.z,1,4,1)}}
   else if(k==='cfg'){z={};for(const [a,c] of Object.entries(v))if(idok(a)&&c&&typeof c==='object'){z[a]={};if(c.n!=null)z[a].n=tx(c.n,50);if(c.q!=null)z[a].q=it(c.q,0,31);if(a.startsWith('x-')){z[a].a=tx(c.a,30);z[a].i=it(c.i,0,11)}}}
   else if(k==='plano'){const par=(l,n)=>(Array.isArray(l)?l:[]).slice(0,n).map(x=>[tx(x?.[0],160),tx(x?.[1],240)]);z={mi:par(v.mi,12),fora:par(v.fora,20),rit:(Array.isArray(v.rit)?v.rit:[]).filter(x=>x&&idok(x.id)&&!x.id.startsWith('x-')).slice(0,40).map(x=>({id:x.id,a:tx(x.a,30),n:tx(x.n,50),q:it(x.q,0,31,1),w:tx(x.w,200)}))}}
