@@ -132,6 +132,7 @@ summary{min-height:44px;font-weight:700;cursor:pointer;padding:10px 0}
 <section class="w"><h1>O ano por área</h1><p class="mut" style="margin-top:8px">Cada quadro é um mês. Quanto mais cheio, mais perto da meta.</p><div class="g m" style="margin-top:18px" aria-hidden="true"><span>J</span><span>F</span><span>M</span><span>A</span><span>M</span><span>J</span><span>J</span><span>A</span><span>S</span><span>O</span><span>N</span><span>D</span></div><div id="al"></div>
 <details><summary>Ajustar metas mensais</summary><p class="mut">Mude o nome ou a quantidade por mês. Zero esconde o ritual.</p><div id="aj"></div></details>
 <section id="bk" style="margin-top:28px"><h2>Backup</h2><p class="mut" id="bt1" style="margin-top:4px"></p><div class="bt" style="margin-top:12px"><button class="p" id="bx">Salvar backup</button><button data-imp>Importar arquivo</button><button id="ins" hidden>Instalar o app</button></div></section>
+<section id="pinS" style="margin-top:28px"><h2>PIN no planner</h2><p class="mut" id="pinT" style="margin-top:4px"></p><div class="bt" style="margin-top:12px"><button id="pinA"></button><button id="pinR">Remover PIN</button></div></section>
 <details><summary>Apagar marcações e registros</summary><p>Apaga marcações, versos, parcelas, cofrinho, desejos de compra e metas do Varal extra. Seu plano, seus rituais e sua foto ficam.</p><p id="zt" style="font-weight:700;margin-top:10px"></p><button id="z1" style="margin-top:10px">Apagar</button><button id="z2" class="p" style="margin:10px 0 0 8px" hidden>Confirmar: apagar de vez</button></details></section>
 <section style="background:var(--soft)" id="fo" hidden><div class="w"><h2>O que ficou de fora</h2><div id="fol"></div></div></section>
 </main>
@@ -143,6 +144,11 @@ nav a{min-height:58px;display:grid;place-content:center;font-weight:700;color:in
 #nv{position:fixed;left:16px;right:16px;top:calc(12px + env(safe-area-inset-top,0px));max-width:480px;margin:auto;background:#f6c62f;color:#17130f;border:2px solid #17130f;border-radius:4px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;gap:12px;z-index:7}#nv button{background:#17130f;color:#fff;border-color:#17130f}
 #st{text-align:center;font-size:14px;color:var(--mut);padding:0 16px 16px}
 </style>
+<style>body.tranc>:not(#tr){visibility:hidden!important}
+#tr{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;border:0;border-radius:0;background:var(--wall);color:#fff;padding:20px 16px}#tr[open]{display:grid;place-items:center}
+#tr>div{width:min(290px,100%);display:grid;gap:14px;text-align:center;justify-items:center}#tr h2{font-size:26px}#trp{display:flex;gap:14px;height:26px}#trp i{width:22px;height:22px;border:3px solid #f0dfb8;border-radius:3px;transform:rotate(-4deg)}#trp i.on{background:#f6c62f;border-color:#f6c62f}
+#trk{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%}#trk button{min-height:clamp(46px,9vh,62px);background:#f4ead0;color:#17130f;border-color:#17130f;font-size:22px}#trk button:last-child{font-size:16px;padding:0}#trn{background:none;border-color:#fff;color:#fff}#tr :focus-visible{outline-color:#fff}</style>
+<dialog id="tr" aria-labelledby="trh"><div><svg width="72" height="72" aria-hidden="true" style="fill:#f6c62f;--p:var(--wall)"><use href="#s8"/></svg><h2 id="trh"></h2><p id="trm" role="status" style="min-height:48px"></p><div id="trp" aria-hidden="true"></div><div id="trk"></div><button id="trn" hidden></button></div></dialog>
 <dialog id="cmD" aria-labelledby="cmH"><form id="cmF" style="display:grid;gap:16px"><h2 id="cmH"></h2><div id="cmR"></div><label id="cmK" style="display:flex;gap:10px;align-items:center;font-size:17px"><input type="checkbox" id="cmC" style="width:26px;height:26px;min-height:0;flex:none;accent-color:var(--redbg)"><span id="cmM"></span></label><div id="cmX"></div><label for="cmV">O verso do mês<textarea id="cmV" rows="3" maxlength="600"></textarea></label><button class="p">Fechar o mês</button><button type="button" id="cmN">Agora não</button></form></dialog>
 <dialog id="pd" aria-labelledby="ph1" style="width:min(520px,calc(100vw - 24px))"><div style="display:grid;gap:14px"><h2 id="ph1">Pôster do poema</h2><div id="pv" style="display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory"></div><p class="mut" id="pq" style="font-size:15px"></p><label for="ps">O que mostrar<select id="ps"></select></label><label for="pa">Assinatura<input id="pa" maxlength="40" placeholder="Seu nome ou @perfil"></label><button class="p" id="pz">Compartilhar</button><div class="bt"><button id="pw">Baixar</button><button id="px">Fechar</button></div></div></dialog>
 <input type="file" id="fb" accept=".json,application/json" hidden>
@@ -189,7 +195,7 @@ function draw(){
  document.querySelector('.miss').style.backgroundColor=PAP[m%6];
  $('mt').textContent='Missão de '+M[m].toLowerCase();const mm=S.plano?.mi?.[m]||['',''];$('mx').textContent=mm[0]||'Ainda sem missão. Escolha uma só, a que mais muda o seu mês.';$('mp').textContent=mm[1];$('mb').hidden=!mm[0];$('me1').textContent=mm[0]?'Editar missão':'Escrever missão';$('bv').hidden=!!S.plano;
  const fr=S.plano?.fora||[];$('fo').hidden=!fr.length;$('fol').innerHTML=fr.map(x=>`<p style="margin-top:10px"><b>${esc(x[0])}</b> ${esc(x[1])}</p>`).join('');
- const ub=+(ler('varal27-backup')||0),dd=Math.floor((Date.now()-ub)/864e5);const bkOk=ub+2000>=Math.max(0,...Object.values(S).map(x=>x.t||0))&&ub>0;$('zt').textContent=bkOk?'Backup em dia. Você pode apagar.':'Salve um backup antes. O botão só libera com o backup em dia.';if(!bkOk)$('z2').hidden=true;$('bt1').textContent='Os dados ficam só neste aparelho. '+(!ub?'Você ainda não salvou um backup.':dd<1?'Último backup: hoje.':`Último backup há ${dd} ${dd===1?'dia':'dias'}.`)+(ub&&dd>30?' Está na hora de salvar outro.':'');
+ const ub=+(ler('varal27-backup')||0),dd=Math.floor((Date.now()-ub)/864e5);const bkOk=ub+2000>=Math.max(0,...Object.values(S).map(x=>x.t||0))&&ub>0;$('pinT').textContent=temPin()?'O Varal pede PIN ao abrir dentro do planner. O app instalado abre direto.':'O Varal abre sem PIN dentro do planner.';$('pinA').textContent=temPin()?'Trocar PIN':'Criar PIN';$('pinR').hidden=!temPin();$('zt').textContent=bkOk?'Backup em dia. Você pode apagar.':'Salve um backup antes. O botão só libera com o backup em dia.';if(!bkOk)$('z2').hidden=true;$('bt1').textContent='Os dados ficam só neste aparelho. '+(!ub?'Você ainda não salvou um backup.':dd<1?'Último backup: hoje.':`Último backup há ${dd} ${dd===1?'dia':'dias'}.`)+(ub&&dd>30?' Está na hora de salvar outro.':'');
  $('mb').textContent=d.ok?'✓ Missão cumprida':'Marcar como cumprida';$('mb').setAttribute('aria-pressed',!!d.ok);$('mb').disabled=lock;
  const n=r=>d.r?.[r.id]||0,falta=rs.filter(r=>n(r)<r.q).sort((a,b)=>n(a)/a.q-n(b)/b.q);
  $('uma').innerHTML=!rs.length?'Nenhum ritual ainda. Adicione o primeiro abaixo.':falta.length?`<b>Se hoje der para fazer só uma coisa:</b> ${esc(falta[0].n)}.`:'<b>Rituais completos.</b> Falta só o verso, se ainda não escreveu.';
@@ -283,6 +289,31 @@ $('df').addEventListener('submit',e=>{e.preventDefault();if(lock)return;const v=
  err('de','');save('d-'+Date.now(),{n:$('dn').value.trim()||'Parcela',v,q,p,j});e.target.reset()});
 $('wf').addEventListener('submit',e=>{e.preventDefault();if(lock)return;const v=num($('wv').value);if(!(v>0))return err('we','Informe um preço maior que zero.');err('we','');save('w-'+Date.now(),{n:$('wn').value.trim()||'Compra',v,c:Date.now(),s:''});e.target.reset()});
 $('aj').addEventListener('change',e=>{if(lock)return;const c=e.target.dataset,id=c.c||c.q,o={...S.cfg},x={...o[id]};if(c.c)x.n=e.target.value.trim();else{const q=Math.round(num(e.target.value));if(!(q>=0&&q<=31)){toast('Use um número de 0 a 31.');e.target.value=rit().find(r=>r.id===id).q;return}x.q=q}o[id]=x;save('cfg',o)});
+// PIN: só vale para o Varal aberto dentro do planner. Fica neste aparelho e não entra no backup
+const dentro=self!==top,PK='varal27-pin',PP='varal27-pin-pausa';let tm='',td='',t1='',te=0,tocu=false;
+const temPin=()=>/^[0-9a-f]{16}:[0-9a-f]{64}$/.test(ler(PK)||''),hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
+const cifra=async(p,sal)=>hex(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('varal27'+sal+p))),grava=(k,v)=>{try{localStorage.setItem(k,v);return true}catch{return false}};
+$('trk').innerHTML=[1,2,3,4,5,6,7,8,9,'',0,'<'].map(k=>k===''?'<span></span>':`<button type="button" data-pin="${k==='<'?'x':k}">${k==='<'?'Apagar':k}</button>`).join('');
+const bol=()=>{$('trp').innerHTML=[0,1,2,3].map(i=>`<i class="${i<td.length?'on':''}"></i>`).join('')};
+const tela=(q,h,t,n)=>{tm=q;td='';$('trh').textContent=h;$('trm').textContent=t;$('trn').hidden=!n;$('trn').textContent=n||'';bol();document.body.classList.add('tranc');if(!$('tr').open)$('tr').showModal()};
+const solta=()=>{tm='';td=t1='';document.body.classList.remove('tranc');$('tr').close();draw();if(view==='mes')centro()};
+const tranca=()=>{if(dentro&&temPin()&&tm!=='abrir')tela('abrir','Varal trancado','Digite o seu PIN.')};
+const cria=v=>tela('criar','Crie um PIN','Quatro números para abrir o Varal dentro do planner.',v);
+async function digito(k){if(!tm||tocu)return;const esp=Math.ceil((+(ler(PP)||0)-Date.now())/1000);if(tm==='abrir'&&esp>0){$('trm').textContent=`Muitas tentativas. Espere ${Math.min(esp,30)} segundos.`;return}
+ if(k==='x')td=td.slice(0,-1);else if(td.length<4)td+=k;bol();if(td.length<4)return;
+ tocu=true;try{const p=td;
+ if(tm==='criar'){t1=p;tela('repetir','Repita o PIN','Digite os mesmos quatro números.')}
+ else if(tm==='repetir'){if(p!==t1)tela('criar','Crie um PIN','Os números não bateram. Comece de novo.',temPin()||ler(PK)?'Cancelar':'Abrir sem PIN');else{const sal=hex(crypto.getRandomValues(new Uint8Array(8)));const ok=grava(PK,sal+':'+await cifra(p,sal));solta();toast(ok?'PIN criado.':'Não consegui guardar o PIN.')}}
+ else{const [sal,h]=ler(PK).split(':');if(await cifra(p,sal)===h){te=0;solta()}else{td='';bol();if(++te>=5){te=0;grava(PP,Date.now()+30000);$('trm').textContent='Muitas tentativas. Espere 30 segundos.'}else $('trm').textContent='PIN errado. Tente de novo.'}}
+ }finally{tocu=false}}
+$('trk').addEventListener('click',e=>{const b=e.target.closest('button');if(b)digito(b.dataset.pin)});
+$('tr').addEventListener('keydown',e=>{if(/^\d$/.test(e.key)){e.preventDefault();digito(e.key)}else if(e.key==='Backspace'){e.preventDefault();digito('x')}});
+$('tr').addEventListener('cancel',e=>e.preventDefault());$('tr').addEventListener('close',()=>{if(tm)$('tr').showModal()});
+$('trn').onclick=()=>{if(!ler(PK))grava(PK,'sem');solta()};
+$('pinA').onclick=()=>cria('Cancelar');$('pinR').onclick=()=>{const o=ler(PK);grava(PK,'sem');draw();toast('PIN removido.',()=>{grava(PK,o);draw()})};
+if(dentro){temPin()?tranca():ler(PK)||cria('Abrir sem PIN');
+ new IntersectionObserver(l=>{if(!l.at(-1).isIntersecting){if(tm!=='abrir'&&temPin())tranca()}}).observe($('st').parentElement);
+ let saiu=0;document.addEventListener('visibilitychange',()=>{if(document.hidden)saiu=Date.now();else if(saiu&&Date.now()-saiu>60000)tranca()})}
 // cofrinho
 const mov=k=>{const v=num($('kv').value),g=itens('c-').reduce((a,[,x])=>a+x.v,0);if(!(v>0))return err('ke','Informe um valor maior que zero.');if(k<0&&v>g+.004)return err('ke','A retirada é maior do que o valor guardado.');err('ke','');save('c-'+Date.now(),{v:v*k,c:Date.now()});$('kf').reset();toast(k>0?'Guardado no cofrinho.':'Retirada registrada.')};
 $('kf').addEventListener('submit',e=>{e.preventDefault();mov(1)});$('kr').onclick=()=>mov(-1);
@@ -352,7 +383,7 @@ $('mf').addEventListener('submit',e=>{e.preventDefault();const p=S.plano||{rit:[
 try{const o=JSON.parse(ler(LS)||'{}');S=o.S&&typeof o.S==='object'?o.S:{}}catch{}
 addEventListener('storage',e=>{if(e.key===LS&&e.newValue)try{S=JSON.parse(e.newValue).S||{};draw()}catch{}});
 // aberto dentro do planner: trocar de aba aqui não entra no histórico, para o Voltar do aparelho sair do Varal de uma vez
-const dentro=self!==top;if(dentro)document.querySelector('nav').addEventListener('click',e=>{const a=e.target.closest('a');if(a){e.preventDefault();location.replace(a.hash)}});
+if(dentro)document.querySelector('nav').addEventListener('click',e=>{const a=e.target.closest('a');if(a){e.preventDefault();location.replace(a.hash)}});
 lock=false;st('Guardado neste aparelho.');draw();rota();navigator.storage?.persist?.();
 let pi;addEventListener('beforeinstallprompt',e=>{e.preventDefault();pi=e;$('ins').hidden=dentro});$('ins').onclick=async()=>{await pi?.prompt();$('ins').hidden=true};addEventListener('appinstalled',()=>$('ins').hidden=true);
 if('serviceWorker'in navigator&&/^https?:/.test(location.protocol)){let troca=false;const tinha=!!navigator.serviceWorker.controller;
