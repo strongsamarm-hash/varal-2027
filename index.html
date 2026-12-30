@@ -351,8 +351,10 @@ $('me1').onclick=()=>edM(true);$('mc').onclick=()=>edM(false);
 $('mf').addEventListener('submit',e=>{e.preventDefault();const p=S.plano||{rit:[],fora:[]},mi=M.map((_,i)=>p.mi?.[i]||['','']);mi[m]=[$('mn').value.trim(),$('mw').value.trim()];edM(false);save('plano',{...p,mi})});
 try{const o=JSON.parse(ler(LS)||'{}');S=o.S&&typeof o.S==='object'?o.S:{}}catch{}
 addEventListener('storage',e=>{if(e.key===LS&&e.newValue)try{S=JSON.parse(e.newValue).S||{};draw()}catch{}});
+// aberto dentro do planner: trocar de aba aqui não entra no histórico, para o Voltar do aparelho sair do Varal de uma vez
+const dentro=self!==top;if(dentro)document.querySelector('nav').addEventListener('click',e=>{const a=e.target.closest('a');if(a){e.preventDefault();location.replace(a.hash)}});
 lock=false;st('Guardado neste aparelho.');draw();rota();navigator.storage?.persist?.();
-let pi;addEventListener('beforeinstallprompt',e=>{e.preventDefault();pi=e;$('ins').hidden=false});$('ins').onclick=async()=>{await pi?.prompt();$('ins').hidden=true};addEventListener('appinstalled',()=>$('ins').hidden=true);
+let pi;addEventListener('beforeinstallprompt',e=>{e.preventDefault();pi=e;$('ins').hidden=dentro});$('ins').onclick=async()=>{await pi?.prompt();$('ins').hidden=true};addEventListener('appinstalled',()=>$('ins').hidden=true);
 if('serviceWorker'in navigator&&/^https?:/.test(location.protocol)){let troca=false;const tinha=!!navigator.serviceWorker.controller;
  navigator.serviceWorker.register('sw.js').then(g=>{const av=w=>{$('nv').hidden=false;$('nb').onclick=()=>{troca=true;gv();w.postMessage('atualizar')}};if(g.waiting&&tinha)av(g.waiting);g.addEventListener('updatefound',()=>{const w=g.installing;w?.addEventListener('statechange',()=>{if(w.state==='installed'&&navigator.serviceWorker.controller)av(w)})});document.addEventListener('visibilitychange',()=>{if(!document.hidden)g.update().catch(()=>{})})}).catch(()=>{});
  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(troca)location.reload()})}
