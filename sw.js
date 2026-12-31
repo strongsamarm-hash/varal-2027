@@ -1,5 +1,5 @@
 // Ao publicar mudanças, aumente o número da versão.
-const V='varal27-v3';
+const V='varal27-v4';
 const ARQ=['./','index.html','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png','icons/maskable-512.png','fonts/alfa.woff2','fonts/zilla-400.woff2','fonts/zilla-600.woff2','fonts/zilla-700.woff2'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(ARQ.map(u=>new Request(u,{cache:'reload'}))))));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('varal27-')&&k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));

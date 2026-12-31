@@ -87,10 +87,17 @@ dialog{border:3px solid var(--ink);border-radius:4px;background:var(--bg);color:
 .xb{color:#17130f;transition:background-color .2s}.xb .w{padding-block:20px}
 .ex{display:grid;gap:10px;padding:16px 0;border-bottom:2px solid var(--line)}.ex h3{overflow-wrap:anywhere}.ex.ok h3{text-decoration:line-through;text-decoration-thickness:2px;opacity:.7}
 select{appearance:auto}
+/* passos: cada um pendurado no mesmo cordão */
+.ps{list-style:none;margin:0;padding:0;position:relative}.ps::before{content:"";position:absolute;left:21px;top:14px;bottom:14px;width:3px;background:var(--line)}
+.ps li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px;align-items:center;min-height:48px;position:relative}
+.ps .ck{border:0;background:none;padding:0;display:grid;place-items:center}.ps .ck i{width:28px;height:28px;border:2px solid var(--ink);border-radius:3px;background:var(--bg);transform:rotate(-3deg);display:grid;place-items:center;font:700 19px/1 "Zilla Slab",serif;color:transparent}
+.ps .ck[aria-checked=true] i{background:var(--redbg);border-color:var(--redbg);color:#fff}.ps .ck:disabled{opacity:1}
+.ps label{display:block;font-weight:400;font-size:17px;overflow-wrap:anywhere;padding:8px 0;cursor:pointer}.ps .on label{text-decoration:line-through;color:var(--mut)}.ps .px label{font-weight:700}
+.np{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}.fp{border:0;margin:0;padding:0;display:grid;gap:8px}.fp legend{font-weight:600;font-size:15px;padding:0;margin-bottom:4px}.fp div{display:grid;grid-template-columns:minmax(0,1fr) 46px;gap:8px}.fp>button{justify-self:start;border-style:dashed}
 </style>
 <section class="hero"><div class="w"><h1>Varal extra</h1><p id="xt" style="margin-top:8px"></p><div class="bd" id="xf"></div></div></section>
 <section class="xb" id="xb"><div class="w"><h2 id="xh"></h2><p id="xs" style="margin-top:4px"></p></div></section>
-<section class="w"><form class="form" id="xe" style="margin-top:0"><h3 class="f" id="xl">Nova meta</h3><label class="f" for="xn">Meta<input id="xn" required maxlength="100" placeholder="Ex.: organizar o escritório"></label><label for="xm">Mês<select id="xm"></select></label><label for="xq">Passos até concluir<input id="xq" inputmode="numeric" placeholder="1"></label><p class="f" id="xr" role="alert" style="color:var(--red);font-weight:700" hidden></p><button type="button" id="xc" hidden>Cancelar</button><button class="p f" id="xa">Adicionar meta</button></form><div id="xi"></div></section>
+<section class="w"><form class="form" id="xe" style="margin-top:0"><h3 class="f" id="xl">Nova meta</h3><label class="f" for="xn">Meta<input id="xn" required maxlength="100" placeholder="Ex.: organizar o escritório"></label><label for="xm">Mês<select id="xm"></select></label><fieldset class="f fp"><legend>Passos para chegar lá</legend><div id="xq" style="display:grid;grid-template-columns:minmax(0,1fr)"></div><button type="button" id="xo">+ Outro passo</button></fieldset><p class="f" id="xr" role="alert" style="color:var(--red);font-weight:700" hidden></p><button type="button" id="xc" hidden>Cancelar</button><button class="p f" id="xa">Adicionar meta</button></form><div id="xi"></div></section>
 </main>
 
 <main id="dinheiro" hidden>
@@ -165,6 +172,11 @@ const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=
 const M=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
 const PAP=['#f6c62f','#f3a9b5','#a9d3a0','#f29a5c','#f4ead0','#ef8f86'];
 let S={},now=new Date(),lock=true;
+// passos de uma meta extra: x.l=[{n,ok}]. x.q e x.p continuam sendo total e feitos, para o resto do app não mudar
+// metas antigas só tinham o número; até 12, cada passo vira uma linha para escrever
+const passos=x=>x.l||(x.q>1&&x.q<=12?Array.from({length:x.q},(_,i)=>({n:'',ok:i<x.p})):null);
+const comPassos=(x,l)=>{const {l:_,...o}=x;return l.length?{...o,l,q:l.length,p:l.filter(k=>k.ok).length}:{...o,q:1,p:x.p>=x.q?1:0}};
+const rasc={};
 const ler=k=>{try{return localStorage.getItem(k)}catch{return null}};
 const atual=()=>{now=new Date();const y=now.getFullYear();return y<2027?0:y>2027?11:now.getMonth()};
 let m=atual(),view='mes',me=m,ed=null;
@@ -211,7 +223,8 @@ function draw(){
  $('xf').innerHTML=M.map((n,i)=>{const a=xs.filter(([,x])=>x.m===i),k=a.filter(([,x])=>feita(x)).length;return`<div class="${i===me?'on':''}"><button data-f="${i}" style="--p:${PAP[i%6]};width:100%" aria-pressed="${i===me}" aria-label="${n}: ${k} de ${a.length} concluídas"><b>${n.slice(0,3)}</b><span>${a.length?k+'/'+a.length:'–'}</span></button></div>`}).join('');
  const xso=xt.filter(([,x])=>x.s&&x.m===me),xa=xs.filter(([,x])=>x.m===me).sort((a,b)=>feita(a[1])-feita(b[1])||(a[0]<b[0]?-1:1)),xk=xa.filter(([,x])=>feita(x)).length;
  $('xb').style.backgroundColor=PAP[me%6];$('xh').textContent=M[me];$('xs').textContent=xa.length?`${xk} de ${xa.length} ${xa.length===1?'concluída':'concluídas'}.`:'Nenhuma meta pendurada neste mês.';
- $('xi').innerHTML=xa.map(([i,x])=>`<div class="ex ${feita(x)?'ok':''}"><h3>${esc(x.n)}</h3>${x.a&&!feita(x)?`<small>Adiada ${x.a} ${x.a===1?'vez':'vezes'}${x.a>1?'. Ainda faz sentido?':''}</small>`:''}${x.q>1?`<div class="bar"><i style="width:${x.p/x.q*100}%"></i></div><span>${feita(x)?'Concluída: ':''}${x.p} de ${x.q} passos</span>`:feita(x)?'<span>Concluída</span>':''}<div class="bt">${x.q>1?`<button data-g="${i}" data-k="-1" aria-label="Voltar um passo" ${lock||!x.p?'disabled':''}>−</button><button class="p" data-g="${i}" data-k="1" ${lock||feita(x)?'disabled':''}>+ Passo</button>`:feita(x)?`<button data-g="${i}" data-k="-1" ${lock?'disabled':''}>Reabrir</button>`:`<button class="p" data-g="${i}" data-k="1" ${lock?'disabled':''}>Concluir</button>`}<button data-ge="${i}" ${lock?'disabled':''}>Editar</button><button data-x="${i}" ${lock?'disabled':''}>Excluir</button></div></div>`).join('')+xso.map(([i,x])=>`<div class="ex"><h3 class="mut">${esc(x.n)}</h3><span class="mut">Solta no fechamento do mês</span><div class="bt"><button data-gs="${i}">Retomar</button><button data-x="${i}">Excluir</button></div></div>`).join('');
+ const foco=$('xi').contains(document.activeElement)&&document.activeElement.id;
+ $('xi').innerHTML=xa.map(([i,x])=>{const l=passos(x),px=l?l.findIndex(k=>!k.ok):-1,ds=lock?'disabled':'';return`<div class="ex ${feita(x)?'ok':''}"><h3>${esc(x.n)}</h3>${x.a&&!feita(x)?`<small>Adiada ${x.a} ${x.a===1?'vez':'vezes'}${x.a>1?'. Ainda faz sentido?':''}</small>`:''}${l||x.q>1?`<div class="bar"><i style="width:${x.p/x.q*100}%"></i></div><span>${feita(x)?'Concluída: ':''}${x.p} de ${x.q} ${x.q===1?'passo':'passos'}</span>`:feita(x)?'<span>Concluída</span>':''}${l?`<ul class="ps">${l.map((k,j)=>`<li class="${k.ok?'on':j===px?'px':''}"><button class="ck" id="c-${i}-${j}" role="checkbox" aria-checked="${!!k.ok}" aria-label="${esc(k.n||'Passo '+(j+1))}" data-ck="${i}" data-j="${j}" ${ds}><i>✓</i></button>${k.n?`<label for="c-${i}-${j}">${esc(k.n)}</label>`:`<input id="t-${i}-${j}" data-pt="${i}" data-j="${j}" maxlength="100" enterkeyhint="next" placeholder="Escreva o passo ${j+1}" aria-label="Escrever o passo ${j+1}" ${ds}>`}</li>`).join('')}</ul>`:''}${feita(x)||(!l&&x.q>1)?'':`<form class="np" data-np="${i}"><input id="a-${i}" data-nt="${i}" maxlength="100" enterkeyhint="done" value="${esc(rasc[i])}" placeholder="${l?'Escrever outro passo':'Escrever o primeiro passo'}" aria-label="Novo passo de ${esc(x.n)}"><button ${ds}>Incluir</button></form>`}<div class="bt">${l?'':x.q>1?`<button data-g="${i}" data-k="-1" aria-label="Voltar um passo" ${lock||!x.p?'disabled':''}>−</button><button class="p" data-g="${i}" data-k="1" ${lock||feita(x)?'disabled':''}>+ Passo</button>`:feita(x)?`<button data-g="${i}" data-k="-1" ${ds}>Reabrir</button>`:`<button class="p" data-g="${i}" data-k="1" ${ds}>Concluir</button>`}<button data-ge="${i}" ${ds}>Editar</button><button data-x="${i}" ${ds}>Excluir</button></div></div>`}).join('')+xso.map(([i,x])=>`<div class="ex"><h3 class="mut">${esc(x.n)}</h3><span class="mut">Solta no fechamento do mês</span><div class="bt"><button data-gs="${i}">Retomar</button><button data-x="${i}">Excluir</button></div></div>`).join('');if(foco)$(foco)?.focus({preventScroll:true});
  // dinheiro
  const ds=itens('d-').sort((a,b)=>(a[1].p>=a[1].q)-(b[1].p>=b[1].q)||(b[1].j||0)-(a[1].j||0));
  const tot=ds.reduce((s,[,x])=>s+x.q*x.v,0),pg=ds.reduce((s,[,x])=>s+x.p*x.v,0),cs=itens('c-').sort((a,b)=>b[1].c-a[1].c),gu=cs.reduce((s,[,x])=>s+x.v,0),mt=S.casa?.v||0,liv=ds.filter(([,x])=>x.p>=x.q).reduce((s,[,x])=>s+x.v,0),cp=tot+mt?Math.floor((pg+Math.min(gu,mt))/(tot+mt)*100):0;
@@ -271,6 +284,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(D.e){const {[D.e]:o,...c}=S.cfg;save('cfg',c);toast('Ritual excluído.',()=>save('cfg',{...S.cfg,[D.e]:o}))}
  if(D.f){me=+D.f;if(!ed)$('xm').value=me;draw();document.querySelector(`[data-f="${me}"]`).focus({preventScroll:true})}
  if(D.g){const x=S[D.g];save(D.g,{...x,p:Math.min(x.q,Math.max(0,x.p+ +D.k))});document.querySelector(`[data-g="${D.g}"][data-k="${D.k}"]`)?.focus({preventScroll:true})}
+ if(D.ck){const x=S[D.ck],l=passos(x).map((k,j)=>j===+D.j?{...k,ok:!k.ok}:k),y=comPassos(x,l);save(D.ck,y);$(`c-${D.ck}-${D.j}`)?.focus({preventScroll:true});if(y.p===y.q)toast('Meta concluída. Todos os passos feitos.')}
+ if(b.id==='xo')linhaP().focus();if('rp'in D){b.parentElement.remove();if(!$('xq').children.length)linhaP()}
  if(D.ge)editar(D.ge);if(b.id==='xc'||(D.x&&D.x===ed))editar(null);
  if(D.gs){const {s:_,...x}=S[D.gs];save(D.gs,x)}
  if('fechar'in D)abreMes(+D.fechar);
@@ -279,8 +294,18 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(b.id==='pc'){const t=M.map((_,i)=>(mo(i).v||'').trim()).filter(Boolean).join('\n\n');(navigator.clipboard?.writeText(t)||Promise.reject()).then(()=>toast('Poema copiado.'),()=>toast('Não consegui copiar. Selecione o texto e copie.'))}
 });
 $('xm').innerHTML=M.map((n,i)=>`<option value="${i}">${n}</option>`).join('');$('xm').value=me;
-const editar=id=>{const x=id&&S[id];ed=x?id:null;err('xr','');$('xn').value=x?x.n:'';$('xq').value=x?x.q:'';$('xm').value=x?x.m:me;$('xl').textContent=x?'Editar meta':'Nova meta';$('xa').textContent=x?'Salvar alterações':'Adicionar meta';$('xc').hidden=!x;$('xa').classList.toggle('f',!x);if(x){$('xe').scrollIntoView({block:'center'});$('xn').focus({preventScroll:true})}};
-$('xe').addEventListener('submit',e=>{e.preventDefault();if(lock)return;const n=$('xn').value.trim(),q=$('xq').value.trim()?num($('xq').value):1,o=ed?S[ed]:null;if(!n)return err('xr','Escreva a meta.');if(!(Number.isInteger(q)&&q>0&&q<=100))return err('xr','Os passos precisam ser um número inteiro de 1 a 100.');me=+$('xm').value;const p=o?Math.min(o.p,q):0,id=ed||'e-'+Date.now();editar(null);save(id,{...o,n,q,p,m:me});toast(o?'Meta atualizada.':'Meta pendurada.')});
+// linhas de passo no formulário. dataset.v marca o passo que já existia
+const linhaP=(k,dep)=>{const d=document.createElement('div');d.innerHTML='<input maxlength="100" enterkeyhint="next" placeholder="Ex.: separar os papéis" aria-label="Passo"><button type="button" data-rp aria-label="Remover este passo">×</button>';const i=d.firstChild;if(k){i.value=k.n;i.dataset.v=k.ok?1:0;if(!k.n)i.placeholder='Escreva este passo'}dep?dep.after(d):$('xq').append(d);return i};
+const enchaP=l=>{$('xq').replaceChildren();l?.length?l.forEach(k=>linhaP(k)):linhaP()};
+$('xq').addEventListener('keydown',e=>{if(e.key!=='Enter'||e.isComposing||e.target.tagName!=='INPUT')return;e.preventDefault();const d=e.target.parentElement,p=d.nextElementSibling;if(p)p.firstChild.focus();else if(e.target.value.trim())linhaP(null,d).focus()});
+// colar uma lista cria um passo por linha
+const lista=t=>t.split(/\r?\n/).map(x=>x.replace(/^\s*(?:[-•*]|\d+[.)])\s+/,'').trim().slice(0,100)).filter(Boolean);
+$('xq').addEventListener('paste',e=>{const l=lista(e.clipboardData?.getData('text')||'');if(l.length<2||e.target.tagName!=='INPUT')return;e.preventDefault();let i=e.target;if(!i.value.trim())i.value=l.shift();for(const t of l){i=linhaP(null,i.parentElement);i.value=t}i.focus()});
+$('xi').addEventListener('input',e=>{const D=e.target.dataset;if(D.nt)rasc[D.nt]=e.target.value;if(D.pt){const x=S[D.pt];S[D.pt]={...comPassos(x,passos(x).map((k,j)=>j===+D.j?{...k,n:e.target.value.trim()}:k)),t:Math.max(Date.now(),(x.t||0)+1)};keep()}});
+$('xi').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing&&e.target.dataset.pt){e.preventDefault();const id=e.target.dataset.pt;e.target.blur();draw();document.querySelector(`[data-pt="${id}"]`)?.focus()}});
+$('xi').addEventListener('submit',e=>{e.preventDefault();const id=e.target.dataset.np,t=(rasc[id]||'').trim();if(lock||!id)return;if(!t){$('a-'+id).focus();return}const x=S[id],l=passos(x)||[];if(l.length>=100)return toast('Cada meta aceita até 100 passos.');delete rasc[id];save(id,comPassos(x,[...l,{n:t,ok:false}]));$('a-'+id)?.focus({preventScroll:true})});
+const editar=id=>{const x=id&&S[id];ed=x?id:null;err('xr','');$('xn').value=x?x.n:'';enchaP(x&&passos(x));$('xm').value=x?x.m:me;$('xl').textContent=x?'Editar meta':'Nova meta';$('xa').textContent=x?'Salvar alterações':'Adicionar meta';$('xc').hidden=!x;$('xa').classList.toggle('f',!x);if(x){$('xe').scrollIntoView({block:'center'});$('xn').focus({preventScroll:true})}};
+$('xe').addEventListener('submit',e=>{e.preventDefault();if(lock)return;const n=$('xn').value.trim(),o=ed?S[ed]:null,l=[...$('xq').querySelectorAll('input')].map(i=>({n:i.value.trim(),ok:i.dataset.v==='1',v:'v'in i.dataset})).filter(k=>k.n||k.v).map(({n,ok})=>({n,ok}));if(!n)return err('xr','Escreva a meta.');if(l.length>100)return err('xr','Cada meta aceita até 100 passos.');me=+$('xm').value;const id=ed||'e-'+Date.now(),b=o||{q:1,p:0};editar(null);save(id,{...(l.length||!o||passos(o)?comPassos(b,l):o),n,m:me});toast(o?'Meta atualizada.':'Meta pendurada.')});
 const abreR=v=>{$('rf').hidden=!v;$('ro').hidden=v;$('ro').setAttribute('aria-expanded',v);if(v)$('rn').focus();else{$('rf').reset();err('re','')}};
 $('rf').addEventListener('submit',e=>{e.preventDefault();if(lock)return;const n=$('rn').value.trim(),q=num($('rq').value);if(!n)return err('re','Dê um nome ao ritual.');if(!(Number.isInteger(q)&&q>0&&q<=31))return err('re','Use um número inteiro de 1 a 31.');save('cfg',{...S.cfg,['x-'+Date.now()]:{n,q,a:$('ra').value,i:m}});abreR(false);toast('Ritual adicionado.')});
 const err=(i,t)=>{$(i).textContent=t;$(i).hidden=!t};
@@ -329,7 +354,7 @@ const abreMes=i=>{gv();fch=i;const d=mo(i),rs=rit().filter(r=>r.q>0&&r.i<=i),n=r
  $('cmD').showModal();$('cmD').scrollTop=0};
 $('cmN').onclick=()=>$('cmD').close();
 $('cmF').addEventListener('submit',e=>{e.preventDefault();const antes={...S},t=Date.now(),i=fch,k='m'+(i+1);S={...S,[k]:{...mo(i),ok:$('cmK').hidden?!!mo(i).ok:$('cmC').checked,v:$('cmV').value,f:1,t}};
- for(const q of $('cmX').querySelectorAll('select')){const id=q.dataset.ev,x={...S[id],t};if(q.value==='l'){x.m=i+1;x.a=(x.a||0)+1}else if(q.value==='s')x.s=1;else if(q.value==='c')x.p=x.q;S[id]=x}
+ for(const q of $('cmX').querySelectorAll('select')){const id=q.dataset.ev,x={...S[id],t};if(q.value==='l'){x.m=i+1;x.a=(x.a||0)+1}else if(q.value==='s')x.s=1;else if(q.value==='c'){x.p=x.q;if(x.l)x.l=x.l.map(k=>({...k,ok:true}))}S[id]=x}
  $('cmD').close();keep();draw();toast(`${M[i]} fechado. Bom momento para um backup.`,()=>{S=antes;keep();draw()})});
 // pôster do poema: 1080 x 1350, formato de post
 let pgs=[],pn=0;const versos=()=>M.map((_,i)=>(mo(i).v||'').trim());
@@ -362,7 +387,7 @@ function limpa(o){
   else if(/^c-\d+$/.test(k))z={v:nu(v.v,-1e12,1e12),c:nu(v.c,0,1e14)}
   else if(/^d-\d+$/.test(k)){const q=it(v.q,1,600,1);z={n:tx(v.n,60),v:nu(v.v,0,1e12),q,p:it(v.p,0,q),j:nu(v.j,0,1000)}}
   else if(/^w-\d+$/.test(k))z={n:tx(v.n,60),v:nu(v.v,0,1e12),c:nu(v.c,0,1e14),s:['n','s'].includes(v.s)?v.s:''};
-  else if(/^e-\d+$/.test(k)){const q=it(v.q,1,100,1);z={n:tx(v.n,100),q,p:it(v.p,0,q),m:it(v.m,0,11)};if(v.s)z.s=1;if(v.a)z.a=it(v.a,0,99)}
+  else if(/^e-\d+$/.test(k)){const q=it(v.q,1,100,1);z={n:tx(v.n,100),q,p:it(v.p,0,q),m:it(v.m,0,11)};if(Array.isArray(v.l)&&v.l.length){z.l=v.l.slice(0,100).map(k=>({n:tx(k?.n,100),ok:!!k?.ok}));z.q=z.l.length;z.p=z.l.filter(k=>k.ok).length}if(v.s)z.s=1;if(v.a)z.a=it(v.a,0,99)}
   else if(k==='foto'){if(!/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(v.src||'')||v.src.length>4e5)continue;z={src:v.src,ar:nu(v.ar,.1,10,1),x:nu(v.x,0,1,.5),y:nu(v.y,0,1,.5),z:nu(v.z,1,4,1)}}
   else if(k==='cfg'){z={};for(const [a,c] of Object.entries(v))if(idok(a)&&c&&typeof c==='object'){z[a]={};if(c.n!=null)z[a].n=tx(c.n,50);if(c.q!=null)z[a].q=it(c.q,0,31);if(a.startsWith('x-')){z[a].a=tx(c.a,30);z[a].i=it(c.i,0,11)}}}
   else if(k==='plano'){const par=(l,n)=>(Array.isArray(l)?l:[]).slice(0,n).map(x=>[tx(x?.[0],160),tx(x?.[1],240)]);z={mi:par(v.mi,12),fora:par(v.fora,20),rit:(Array.isArray(v.rit)?v.rit:[]).filter(x=>x&&idok(x.id)&&!x.id.startsWith('x-')).slice(0,40).map(x=>({id:x.id,a:tx(x.a,30),n:tx(x.n,50),q:it(x.q,0,31,1),w:tx(x.w,200)}))}}
@@ -384,7 +409,7 @@ try{const o=JSON.parse(ler(LS)||'{}');S=o.S&&typeof o.S==='object'?o.S:{}}catch{
 addEventListener('storage',e=>{if(e.key===LS&&e.newValue)try{S=JSON.parse(e.newValue).S||{};draw()}catch{}});
 // aberto dentro do planner: trocar de aba aqui não entra no histórico, para o Voltar do aparelho sair do Varal de uma vez
 if(dentro)document.querySelector('nav').addEventListener('click',e=>{const a=e.target.closest('a');if(a){e.preventDefault();location.replace(a.hash)}});
-lock=false;st('Guardado neste aparelho.');draw();rota();navigator.storage?.persist?.();
+enchaP();lock=false;st('Guardado neste aparelho.');draw();rota();navigator.storage?.persist?.();
 let pi;addEventListener('beforeinstallprompt',e=>{e.preventDefault();pi=e;$('ins').hidden=dentro});$('ins').onclick=async()=>{await pi?.prompt();$('ins').hidden=true};addEventListener('appinstalled',()=>$('ins').hidden=true);
 if('serviceWorker'in navigator&&/^https?:/.test(location.protocol)){let troca=false;const tinha=!!navigator.serviceWorker.controller;
  navigator.serviceWorker.register('sw.js').then(g=>{const av=w=>{$('nv').hidden=false;$('nb').onclick=()=>{troca=true;gv();w.postMessage('atualizar')}};if(g.waiting&&tinha)av(g.waiting);g.addEventListener('updatefound',()=>{const w=g.installing;w?.addEventListener('statechange',()=>{if(w.state==='installed'&&navigator.serviceWorker.controller)av(w)})});document.addEventListener('visibilitychange',()=>{if(!document.hidden)g.update().catch(()=>{})})}).catch(()=>{});
