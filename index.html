@@ -80,10 +80,18 @@ dialog{border:3px solid var(--ink);border-radius:4px;background:var(--bg);color:
 
 <main id="extra" hidden>
 <style>
-.bd{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:22px 8px;max-width:760px;margin-top:22px}
-.bd button{position:relative;border:0;border-radius:0;padding:12px 0 22px;min-width:0;height:84px;background:var(--p);color:#17130f;clip-path:polygon(0 0,100% 0,100% 100%,50% 80%,0 100%);display:grid;align-content:start;justify-items:center;gap:2px;line-height:1.1}
-.bd button b{font:400 15px "Alfa Slab One",Rockwell,serif}.bd button span{font-size:14px}
-.bd div{border-top:3px solid #f0dfb8;margin-inline:-4px;padding-inline:4px;position:relative}.bd div.on{border-color:#fff}.bd div.on::after{content:"";position:absolute;left:4px;right:4px;bottom:-9px;height:5px;background:#fff}
+/* varal extra: um cordão por semestre, de ponta a ponta. --k segue a mesma curva do fio */
+.bd{--sag:clamp(20px,3.2vw,40px);--h:clamp(82px,11.5vw,120px);display:grid;gap:26px;padding:6px 0 26px}
+.fio{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));height:calc(var(--sag) + var(--h) + 14px)}
+.fio svg{position:absolute;inset:0 0 auto;width:100%;height:var(--sag);overflow:visible;pointer-events:none}.fio path{fill:none;stroke:#f0dfb8;stroke-width:3;vector-effect:non-scaling-stroke}
+.bd button{position:relative;justify-self:center;width:min(100% - 8px,var(--h));min-width:0;height:calc(var(--h) + 9px);margin-top:calc(var(--sag)*var(--k) - 9px);padding:0;border:0;background:none;color:#17130f;transform-origin:50% 9px}
+.ca{position:absolute;inset:0;transform-origin:50% 9px;animation:bal var(--d) ease-in-out var(--a) infinite alternate}
+.ca::before{content:"";position:absolute;z-index:1;top:0;left:50%;margin-left:-5px;width:10px;height:24px;background:#d9a55c;border:2px solid #17130f;border-radius:2px}
+.cb{position:absolute;inset:9px 0 0;padding:4px}.cb::before{content:"";position:absolute;inset:4px;box-shadow:5px 6px 0 #0004}.bd button[aria-pressed=true] .cb::before{inset:0}.cc{position:relative;height:100%;background:var(--p);display:grid;align-content:center;justify-items:center;gap:4px;padding-top:12px;line-height:1.1}
+.bd button[aria-pressed=true] .cb{background:#fff}.cc b{font:400 clamp(15px,1.7vw,19px) "Alfa Slab One",Rockwell,serif}.cc span{font-size:15px;font-weight:600}
+.bd button.em{animation:emp 1.5s ease-out}
+@keyframes bal{from{transform:rotate(-2.4deg)}to{transform:rotate(2.4deg)}}
+@keyframes emp{0%{transform:rotate(0)}15%{transform:rotate(9deg)}38%{transform:rotate(-7deg)}60%{transform:rotate(4deg)}80%{transform:rotate(-2deg)}100%{transform:rotate(0)}}
 .xb{color:#17130f;transition:background-color .2s}.xb .w{padding-block:20px}
 .ex{display:grid;gap:10px;padding:16px 0;border-bottom:2px solid var(--line)}.ex h3{overflow-wrap:anywhere}.ex.ok h3{text-decoration:line-through;text-decoration-thickness:2px;opacity:.7}
 select{appearance:auto}
@@ -95,7 +103,7 @@ select{appearance:auto}
 .ps label{display:block;font-weight:400;font-size:17px;overflow-wrap:anywhere;padding:8px 0;cursor:pointer}.ps .on label{text-decoration:line-through;color:var(--mut)}.ps .px label{font-weight:700}
 .np{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}.fp{border:0;margin:0;padding:0;display:grid;gap:8px}.fp legend{font-weight:600;font-size:15px;padding:0;margin-bottom:4px}.fp div{display:grid;grid-template-columns:minmax(0,1fr) 46px;gap:8px}.fp>button{justify-self:start;border-style:dashed}
 </style>
-<section class="hero"><div class="w"><h1>Varal extra</h1><p id="xt" style="margin-top:8px"></p><div class="bd" id="xf"></div></div></section>
+<section class="hero"><div class="w"><h1>Varal extra</h1><p id="xt" style="margin-top:8px"></p></div><div class="bd" id="xf"></div></section>
 <section class="xb" id="xb"><div class="w"><h2 id="xh"></h2><p id="xs" style="margin-top:4px"></p></div></section>
 <section class="w"><form class="form" id="xe" style="margin-top:0"><h3 class="f" id="xl">Nova meta</h3><label class="f" for="xn">Meta<input id="xn" required maxlength="100" placeholder="Ex.: organizar o escritório"></label><label for="xm">Mês<select id="xm"></select></label><fieldset class="f fp"><legend>Passos para chegar lá</legend><div id="xq" style="display:grid;grid-template-columns:minmax(0,1fr)"></div><button type="button" id="xo">+ Outro passo</button></fieldset><p class="f" id="xr" role="alert" style="color:var(--red);font-weight:700" hidden></p><button type="button" id="xc" hidden>Cancelar</button><button class="p f" id="xa">Adicionar meta</button></form><div id="xi"></div></section>
 </main>
@@ -198,6 +206,7 @@ function por(el,o){const [W,H]=tam(o);if(el.getAttribute('src')!==o.src)el.src=o
 let tt;function toast(t,undo){const e=$('to');e.firstElementChild.textContent=t;e.hidden=false;const b=e.lastElementChild;b.hidden=!undo;b.onclick=()=>{undo();e.hidden=true};clearTimeout(tt);tt=setTimeout(()=>e.hidden=true,6000)}
 const fig=(n,v)=>`<span class="fig" style="--v:${v}%"><svg><use href="#s${n}"/></svg><svg><use href="#s${n}"/></svg></span>`;
 $('varal').innerHTML=M.map((x,i)=>`<button class="fo" data-m="${i}" style="--p:${PAP[i%6]};--r:${[-1.5,1,-.6,1.6][i%4]}deg"><b>${x}</b>${fig(i+1,0)}<span></span></button>`).join('');
+$('xf').innerHTML=[0,6].map(o=>`<div class="fio" role="group" aria-label="${o?'Segundo':'Primeiro'} semestre"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0Q50 200 100 0"/></svg>${M.slice(o,o+6).map((n,c)=>{const i=o+c,t=(c+.5)/6;return`<button data-f="${i}" style="--k:${(4*t*(1-t)).toFixed(3)};--p:${PAP[i%6]};--d:${[2.7,3.3,2.9,3.6,3.1,2.5][(i*5+o/6)%6]}s;--a:-${(i*1.37%5).toFixed(2)}s"><span class="ca"><span class="cb"><span class="cc"><b>${n.slice(0,3)}</b><span></span></span></span></span></button>`}).join('')}</div>`).join('');
 function draw(){
  const c=atual(),ano=now.getFullYear();
  const dias=Math.ceil((new Date(2027,0,1)-now)/864e5);
@@ -220,7 +229,8 @@ function draw(){
  // extra
  const xt=itens('e-'),xs=xt.filter(([,x])=>!x.s),feita=x=>x.p>=x.q,tf=xs.filter(([,x])=>feita(x)).length;
  $('xt').textContent=xs.length?`${tf} de ${xs.length} ${xs.length===1?'meta concluída':'metas concluídas'} no ano.`:'As pequenas metas do ano. Toque num mês e pendure a primeira.';
- $('xf').innerHTML=M.map((n,i)=>{const a=xs.filter(([,x])=>x.m===i),k=a.filter(([,x])=>feita(x)).length;return`<div class="${i===me?'on':''}"><button data-f="${i}" style="--p:${PAP[i%6]};width:100%" aria-pressed="${i===me}" aria-label="${n}: ${k} de ${a.length} concluídas"><b>${n.slice(0,3)}</b><span>${a.length?k+'/'+a.length:'–'}</span></button></div>`}).join('');
+ // só troca o texto: refazer os cartões cortaria o balanço no meio
+ $('xf').querySelectorAll('button').forEach((b,i)=>{const a=xs.filter(([,x])=>x.m===i),k=a.filter(([,x])=>feita(x)).length;b.setAttribute('aria-pressed',i===me);b.setAttribute('aria-label',`${M[i]}: ${k} de ${a.length} concluídas`);b.querySelector('.cc').lastElementChild.textContent=a.length?k+'/'+a.length:'–'});
  const xso=xt.filter(([,x])=>x.s&&x.m===me),xa=xs.filter(([,x])=>x.m===me).sort((a,b)=>feita(a[1])-feita(b[1])||(a[0]<b[0]?-1:1)),xk=xa.filter(([,x])=>feita(x)).length;
  $('xb').style.backgroundColor=PAP[me%6];$('xh').textContent=M[me];$('xs').textContent=xa.length?`${xk} de ${xa.length} ${xa.length===1?'concluída':'concluídas'}.`:'Nenhuma meta pendurada neste mês.';
  const foco=$('xi').contains(document.activeElement)&&document.activeElement.id;
@@ -282,7 +292,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(D.x){const o=S[D.x];save(D.x,{...o,del:1});toast('Excluído.',()=>save(D.x,{...o}))}
  if(b.id==='ro'||b.id==='rc'){abreR($('rf').hidden);if(b.id==='rc')$('ro').focus()}
  if(D.e){const {[D.e]:o,...c}=S.cfg;save('cfg',c);toast('Ritual excluído.',()=>save('cfg',{...S.cfg,[D.e]:o}))}
- if(D.f){me=+D.f;if(!ed)$('xm').value=me;draw();document.querySelector(`[data-f="${me}"]`).focus({preventScroll:true})}
+ if(D.f){b.classList.remove('em');void b.offsetWidth;b.classList.add('em');me=+D.f;if(!ed)$('xm').value=me;draw();document.querySelector(`[data-f="${me}"]`).focus({preventScroll:true})}
  if(D.g){const x=S[D.g];save(D.g,{...x,p:Math.min(x.q,Math.max(0,x.p+ +D.k))});document.querySelector(`[data-g="${D.g}"][data-k="${D.k}"]`)?.focus({preventScroll:true})}
  if(D.ck){const x=S[D.ck],l=passos(x).map((k,j)=>j===+D.j?{...k,ok:!k.ok}:k),y=comPassos(x,l);save(D.ck,y);$(`c-${D.ck}-${D.j}`)?.focus({preventScroll:true});if(y.p===y.q)toast('Meta concluída. Todos os passos feitos.')}
  if(b.id==='xo')linhaP().focus();if('rp'in D){b.parentElement.remove();if(!$('xq').children.length)linhaP()}
